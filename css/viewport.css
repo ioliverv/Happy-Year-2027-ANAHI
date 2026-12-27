@@ -18,100 +18,152 @@
   }
 }
 
-/* Mobile Portrait — Switch to Vertical Ticket with Horizontal Perforation */
+/* Mobile Portrait — Lock Viewport (ZERO Page Scroll / ZERO Horizontal Widening!) + Compact Vertical Ticket */
 @media (max-width: 680px) {
   html,
   body {
-    overflow-y: auto;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    touch-action: manipulation;
   }
 
   .experience-shell {
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
     min-height: 100dvh;
-    height: auto;
-    padding: max(28px, env(safe-area-inset-top)) 16px max(30px, env(safe-area-inset-bottom));
+    max-height: 100dvh;
+    overflow: hidden !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .scene {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  /* Allow smooth vertical touch scroll ONLY inside reading cards & modals (never the outer page!) */
+  .coach-guide-card,
+  .letter-scroll-inner,
+  .mr-scroll-area,
+  .fs-note,
+  .wish-modal-note,
+  .book-note-slot {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 
   .scene-ticket {
-    gap: 16px;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+  }
+
+  .ticket-header {
+    gap: 3px;
+    max-width: 100%;
   }
 
   .ticket-intro-title {
-    font-size: clamp(1.52rem, 6.4vw, 1.95rem);
+    font-size: clamp(0.95rem, 4.1vw, 1.24rem) !important;
+    padding: 6px 14px !important;
+    line-height: 1.22 !important;
   }
 
   .ticket-intro-subtitle {
-    font-size: 1.06rem;
-    margin-top: 4px;
+    font-size: 0.78rem !important;
+    line-height: 1.28 !important;
+    margin-top: 2px;
+    padding-bottom: 4px !important;
+  }
+
+  .ticket-intro-highlight {
+    font-size: 0.9rem !important;
   }
 
   .ticket-assembly {
     grid-template-columns: 1fr;
-    max-width: 410px;
+    max-width: min(378px, 100%);
   }
 
   /* Main Body on Top with Bottom Corner Notches */
   .ticket-main {
-    border-radius: 20px 20px 0 0;
+    border-radius: 18px 18px 0 0;
     border-right: 1px solid rgba(255, 246, 214, 0.85);
     border-bottom: none;
     -webkit-mask-image:
-      radial-gradient(circle 12px at 0 100%, transparent 11.5px, #000 12px),
-      radial-gradient(circle 12px at 100% 100%, transparent 11.5px, #000 12px);
+      radial-gradient(circle 10px at 0 100%, transparent 9.5px, #000 10px),
+      radial-gradient(circle 10px at 100% 100%, transparent 9.5px, #000 10px);
     -webkit-mask-composite: source-in;
     mask-image:
-      radial-gradient(circle 12px at 0 100%, transparent 11.5px, #000 12px),
-      radial-gradient(circle 12px at 100% 100%, transparent 11.5px, #000 12px);
+      radial-gradient(circle 10px at 0 100%, transparent 9.5px, #000 10px),
+      radial-gradient(circle 10px at 100% 100%, transparent 9.5px, #000 10px);
     mask-composite: intersect;
   }
 
   .ticket-frame {
-    inset: 10px 10px 12px 10px;
+    inset: 8px 8px 10px 8px;
   }
 
   .ticket-main-inner {
-    padding: 20px 20px 18px;
-    gap: 14px;
+    padding: 13px 15px 11px;
+    gap: 8px;
+  }
+
+  .ticket-masthead {
+    padding-bottom: 6px;
   }
 
   .ticket-crest {
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
   }
 
   .ticket-line-name {
-    font-size: 1.15rem;
+    font-size: 0.98rem;
   }
 
   .ticket-class {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
   }
 
   .ticket-serial {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
   }
 
   .ticket-route {
-    gap: 10px;
+    gap: 8px;
   }
 
   .route-year {
-    font-size: clamp(2.15rem, 10vw, 2.75rem);
+    font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+  }
+
+  .route-caption {
+    font-size: 0.64rem;
   }
 
   .route-emblem {
-    width: 44px;
-    height: 32px;
+    width: 38px;
+    height: 26px;
   }
 
   .route-emblem svg {
-    width: 30px;
-    height: 20px;
+    width: 24px;
+    height: 16px;
   }
 
   .ticket-manifest {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 14px;
-    padding-top: 12px;
+    gap: 6px 10px;
+    padding-top: 8px;
   }
 
   .manifest-item {
@@ -129,23 +181,24 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding-top: 6px;
+    padding-top: 5px;
     border-top: 1px dashed rgba(22, 31, 51, 0.14);
   }
 
   .manifest-item-wide {
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
-    padding: 8px 12px;
+    gap: 1px;
+    padding: 6px 10px;
   }
 
   .manifest-name {
-    font-size: 1.32rem !important;
+    font-size: 1.08rem !important;
   }
 
   .ticket-footer-note p {
-    font-size: 0.94rem;
+    font-size: 0.78rem;
+    line-height: 1.28;
     white-space: normal;
   }
 
@@ -306,8 +359,8 @@
   }
 
   .ticket-stub-inner {
-    padding: 18px 20px 20px;
-    gap: 14px;
+    padding: 11px 15px 12px;
+    gap: 8px;
   }
 
   .stub-top {
@@ -318,13 +371,13 @@
   }
 
   .stub-punch-slot {
-    width: 52px;
-    height: 52px;
+    width: 38px;
+    height: 38px;
   }
 
   .punch-star {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
   }
 
   .stub-details {
@@ -332,7 +385,21 @@
     justify-content: space-between;
     align-items: center;
     text-align: left;
-    padding: 10px 0;
+    padding: 5px 0;
+  }
+
+  .stub-barcode-wrap {
+    display: none;
+  }
+
+  .board-button {
+    padding: 10px 18px;
+    font-size: 0.86rem;
+  }
+
+  .ticket-hint {
+    font-size: 0.68rem;
+    margin: 0;
   }
 
   .stub-diamond {
@@ -347,11 +414,33 @@
     padding: 28px 22px;
   }
 
-  /* Responsive Step 2 Journey Shell */
+  /* Responsive Step 2 Journey Shell — Fixed 100dvh, internal scroll inside the album card only! */
   .scene-journey {
-    justify-content: flex-start;
-    gap: 10px;
-    padding: max(10px, env(safe-area-inset-top)) 0 185px;
+    height: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding: max(4px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .book-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .album-3d-book:not(.is-closed) {
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .memory-book {
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 
   .train-hero-overlay {
@@ -743,12 +832,36 @@
 @media (max-height: 560px) and (orientation: landscape) {
   html,
   body {
-    overflow-y: auto;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    touch-action: manipulation;
   }
 
   .experience-shell {
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
     min-height: 100dvh;
-    padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+    max-height: 100dvh;
+    overflow: hidden !important;
+    padding: max(8px, env(safe-area-inset-top)) 14px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .coach-guide-card,
+  .letter-scroll-inner,
+  .mr-scroll-area,
+  .fs-note,
+  .wish-modal-note,
+  .book-page-right,
+  .book-note-slot {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 
   /* Scene 0 — Countdown */
