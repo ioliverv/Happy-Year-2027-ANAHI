@@ -584,6 +584,16 @@
     gap: 8px;
   }
 
+  /* Vagón 1 — Closed 3D Cover HUD pinned cleanly to bottom so center of book is 100% clickable! */
+  .album-closed-hud {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    padding: 0 16px;
+    z-index: 30;
+  }
+
   /* Vagón 1 — Album Book Bottom Nav Symmetry without Overflow */
   .journey-controls-nav {
     display: grid;
@@ -846,51 +856,72 @@
     line-height: 1.46 !important;
   }
 
+  .corner-signature {
+    display: none;
+  }
+
   /* Vagón 1 — 2-Page Album Book stays side-by-side cleanly! */
   .scene-journey {
     padding-top: 6px;
-    padding-bottom: 8px;
-    gap: 6px;
+    padding-bottom: 6px;
+    gap: 4px;
   }
 
   .route-bar {
-    padding: 6px 12px 5px;
+    padding: 5px 12px 4px;
   }
 
   .book-stage {
-    --book-h: clamp(216px, 56dvh, 290px);
+    --book-h: clamp(204px, 50dvh, 268px);
     --book-w: min(calc(var(--book-h) * 1.66), 88vw);
   }
 
   .book-page {
-    padding: 10px 14px 8px;
+    padding: 8px 14px 8px;
     gap: 4px;
   }
 
+  .book-page-right {
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+
+  .book-page-footer {
+    display: none;
+  }
+
   .book-photo-frame {
-    min-height: 96px;
+    min-height: 88px;
   }
 
   .station-title {
-    font-size: 1.18rem;
+    font-size: 1.12rem;
   }
 
   .station-date-line {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .book-note-slot {
-    padding: 6px 10px 6px 14px !important;
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 5px 10px 5px 14px !important;
   }
 
   .book-note-slot .station-note-text {
-    font-size: 0.74rem;
-    line-height: 1.36;
+    font-size: 0.73rem;
+    line-height: 1.34;
   }
 
   .station-read-more-btn {
     padding: 6px 12px;
     font-size: 0.7rem;
+  }
+
+  .album-closed-hud {
+    position: fixed;
+    bottom: 8px;
+    gap: 4px;
   }
 
   .journey-controls {

@@ -378,22 +378,27 @@ export function launchCelebrationFirework(targetX, targetY, { phrase = false, gr
 function spawnFireworkPhrase(x, y, text, style) {
   if (!text) return;
   const isMobile = width < 680;
+  const isTablet = width >= 680 && width < 960;
   // Keep sky clean & readable: max 3 phrases floating simultaneously
   if (fireworkTexts.length >= (isMobile ? 2 : 3)) return;
-  const marginX = isMobile ? 105 : 155;
+
+  const fontSize = isMobile ? 15 : isTablet ? 17 : 21;
+  const sprite = getPhraseSprite(text, fontSize, style === "ice-gold");
+  const marginX = Math.max(isMobile ? 96 : 140, Math.ceil(sprite.w * 0.5) + 18);
   let safeX = Math.max(marginX, Math.min(width - marginX, x));
   const safeY = Math.max(66, Math.min(height * 0.42, y));
 
   // Keep the center-top sky completely clear so phrases never collide with the "Feliz Año Nuevo / Anahí" banner!
-  const centerBlockW = isMobile ? 150 : 285;
+  const centerBlockW = isMobile ? 140 : isTablet ? 210 : 285;
   if (Math.abs(safeX - width * 0.5) < centerBlockW && safeY < Math.max(210, height * 0.3)) {
     const pushRight = safeX >= width * 0.5;
-    if (isMobile) {
+    if (isMobile || marginX * 2 + centerBlockW > width) {
       return;
     }
     safeX = pushRight
       ? Math.min(width - marginX, width * 0.5 + centerBlockW + 48)
       : Math.max(marginX, width * 0.5 - centerBlockW - 48);
+    safeX = Math.max(marginX, Math.min(width - marginX, safeX));
   }
 
   // Avoid stacking two phrases directly on top of each other
@@ -405,7 +410,7 @@ function spawnFireworkPhrase(x, y, text, style) {
   fireworkTexts.push({
     x: safeX,
     y: safeY,
-    sprite: getPhraseSprite(text, isMobile ? 16 : 21, style === "ice-gold"),
+    sprite,
     age: 0,
     duration: 3.1,
     vy: -26,
