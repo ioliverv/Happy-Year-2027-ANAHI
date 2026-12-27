@@ -1,0 +1,1022 @@
+/* =========================================================
+   EXPRESS HUB — 5-COACH 3D CHAPTER SELECTOR
+   Heirloom railway departure gallery floating cleanly over the 3D Express
+   ========================================================= */
+
+.scene-hub {
+  position: relative;
+  z-index: 22;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(8px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.hub-header {
+  text-align: center;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: clamp(4px, 1.4vh, 18px);
+  pointer-events: auto;
+}
+
+.hub-kicker {
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 214, 142, 0.9);
+  text-shadow: 0 0 18px rgba(236, 200, 117, 0.36);
+}
+
+.hub-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: #fff8e8;
+  text-shadow: 0 4px 28px rgba(6, 12, 26, 0.72), 0 0 32px rgba(236, 200, 117, 0.22);
+}
+
+.hub-year-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: -2px auto 2px;
+}
+
+.hub-year-emblem[hidden] {
+  display: none;
+}
+
+.hub-year-line {
+  width: clamp(34px, 5.5vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 214, 130, 0.85), transparent);
+  box-shadow: 0 0 8px rgba(246, 214, 130, 0.5);
+}
+
+.hub-year-star {
+  font-family: var(--font-crest);
+  font-size: 0.62rem;
+  color: #f6dc8d;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 8px rgba(248, 214, 126, 0.82));
+}
+
+.hub-year-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.15rem, 4.1vw, 3.05rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  background: linear-gradient(180deg, #fffef8 0%, #fff0be 42%, #e6bc5c 82%, #be8824 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 18px rgba(252, 216, 124, 0.55))
+    drop-shadow(0 4px 16px rgba(4, 9, 22, 0.82));
+}
+
+.hub-subtitle {
+  position: relative;
+  margin: 2px auto 0;
+  max-width: 52ch;
+  padding: 0 12px 11px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.06rem, 1.65vw, 1.26rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0.012em;
+  color: #fff6df;
+  text-shadow:
+    0 2px 18px rgba(4, 9, 22, 0.88),
+    0 0 24px rgba(239, 208, 122, 0.24);
+}
+
+.hub-subtitle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(150px, 42%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 214, 132, 0.56), transparent);
+}
+
+/* Root-level Modern All-Gold Satin Collector's Medallion Plaques (same brushed-gold craft as the Ticket, fresh modern silhouette!) */
+.hub-pins-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+}
+
+.hub-coach-pin {
+  --pin-accent: #f6d88c;
+  --pin-delay: 0s;
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  padding: 7px 15px 7px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 250, 232, 0.92);
+  /* Signature Brushed Satin Champagne-Gold Finish matching the Golden Boarding Ticket */
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      ellipse 88% 82% at 22% 8%,
+      rgba(255, 253, 240, 0.62) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      102deg,
+      #f7e4ab 0%,
+      #ecd080 30%,
+      #f8e8b6 56%,
+      #e1b95a 84%,
+      #d4a542 100%
+    );
+  color: #111b30;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    0 14px 30px rgba(3, 8, 22, 0.58),
+    0 0 18px rgba(242, 206, 118, 0.22),
+    inset 0 1.5px 0 rgba(255, 254, 246, 0.95),
+    inset 0 -1.5px 0 rgba(126, 84, 20, 0.36);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease,
+    box-shadow 0.32s ease;
+  will-change: left, top, transform;
+}
+
+/* Delicate engraved inner hairline frame in deep midnight-ink */
+.hub-pin-frame {
+  position: absolute;
+  inset: 3px;
+  border-radius: 11px;
+  border: 1px solid rgba(17, 27, 48, 0.16);
+  pointer-events: none;
+}
+
+/* Automatic staggered brushed-gold foil light sweep (matching the golden ticket's sheen!) */
+.hub-pin-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hub-pin-sheen::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 48%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 254, 245, 0.18) 28%,
+    rgba(255, 255, 255, 0.68) 49%,
+    rgba(255, 250, 226, 0.22) 66%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-16deg);
+  animation: hubGoldSweep 5.6s cubic-bezier(0.36, 0, 0.22, 1) infinite;
+  animation-delay: var(--pin-delay);
+}
+
+@keyframes hubGoldSweep {
+  0% { transform: translate3d(-150%, 0, 0) skewX(-16deg); opacity: 0; }
+  8% { opacity: 1; }
+  36% { transform: translate3d(280%, 0, 0) skewX(-16deg); opacity: 1; }
+  44%, 100% { transform: translate3d(280%, 0, 0) skewX(-16deg); opacity: 0; }
+}
+
+.hub-coach-pin:hover,
+.hub-coach-pin:focus-visible,
+.hub-coach-pin.is-focused {
+  outline: none;
+  transform: translate(-50%, calc(-100% - 8px)) scale(1.06);
+  filter: brightness(1.06);
+  box-shadow:
+    0 20px 42px rgba(2, 6, 18, 0.68),
+    0 0 36px rgba(255, 224, 138, 0.56),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 0 rgba(126, 84, 20, 0.34);
+}
+
+/* Sculpted Midnight-Enamel & Gleaming Gold Medallion Coin */
+.hub-pin-emblem {
+  position: relative;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #fff7db;
+  background:
+    radial-gradient(circle at 30% 24%, #22355c 0%, #101a30 72%, #0a1122 100%);
+  color: #f9e4a4;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow:
+    0 4px 10px rgba(17, 27, 48, 0.34),
+    inset 0 0 0 2px rgba(246, 214, 128, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.hub-pin-emblem svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  filter: drop-shadow(0 0 5px rgba(248, 218, 132, 0.45));
+}
+
+.hub-coach-pin.is-focused .hub-pin-emblem,
+.hub-coach-pin:hover .hub-pin-emblem {
+  transform: scale(1.07);
+  box-shadow:
+    0 6px 14px rgba(17, 27, 48, 0.4),
+    0 0 14px rgba(255, 236, 174, 0.55),
+    inset 0 0 0 2px rgba(248, 222, 146, 0.45);
+}
+
+.hub-pin-meta {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.06;
+  padding-right: 3px;
+}
+
+.hub-pin-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #10192d;
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.55);
+}
+
+.hub-pin-sub {
+  font-family: var(--font-sans);
+  font-size: 0.59rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(16, 25, 45, 0.72);
+}
+
+/* Miniature dark-navy & gold visited seal gem at top-right corner */
+.hub-pin-seal {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 5;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1d2e52 0%, #0d162a 100%);
+  border: 1.4px solid #fff7db;
+  color: #f8e3a0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: none;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(3, 8, 22, 0.55);
+}
+
+.hub-coach-pin.is-visited .hub-pin-seal {
+  display: grid;
+}
+
+/* Modern gold bevel pointer notch beneath center of plaque */
+.hub-pin-pointer {
+  position: absolute;
+  left: 50%;
+  bottom: -4.5px;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #e5be62 0%, #d4a440 100%);
+  border-right: 1px solid rgba(255, 248, 224, 0.75);
+  border-bottom: 1px solid rgba(126, 84, 20, 0.45);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Slender glowing brushed-gold mast anchoring down to the coach roof */
+.hub-pin-stem {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  width: 1.5px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 236, 174, 0.92) 0%,
+    rgba(236, 198, 110, 0.42) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.hub-pin-jewel {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #fff8de;
+  box-shadow: 0 0 10px rgba(255, 232, 158, 0.9);
+}
+
+/* Bottom Glass Railway Control Dock */
+.hub-bottom-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  width: min(960px, 100%);
+}
+
+.hub-coach-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hub-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(236, 200, 117, 0.42);
+  background: linear-gradient(180deg, rgba(19, 31, 56, 0.88) 0%, rgba(10, 18, 34, 0.94) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(242, 246, 255, 0.88);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(4, 9, 24, 0.34), inset 0 1px 0 rgba(255, 248, 224, 0.16);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hub-pill-btn:hover,
+.hub-pill-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: #fff2c6;
+  color: #fff9e6;
+  outline: none;
+}
+
+.hub-pill-btn.is-active {
+  border-color: rgba(255, 250, 232, 0.95);
+  background: linear-gradient(110deg, #f7e4ab 0%, #ecd080 50%, #ddb250 100%);
+  color: #10192d;
+  box-shadow:
+    0 8px 22px rgba(4, 9, 24, 0.44),
+    0 0 22px rgba(244, 206, 118, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.hub-pill-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 214, 142, 0.44);
+  background: rgba(244, 214, 142, 0.16);
+  color: #f8e5ad;
+  font-family: var(--font-crest);
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.hub-pill-btn.is-active .hub-pill-num {
+  background: linear-gradient(135deg, #1d2e52, #0d162a);
+  color: #f8e3a0;
+  border-color: #fff6dc;
+}
+
+.hub-pill-btn.is-active .hub-pill-check {
+  color: #10192d;
+}
+
+.hub-pill-check {
+  display: none;
+  font-size: 0.68rem;
+  color: #f6d884;
+  font-weight: 700;
+}
+
+.hub-pill-btn.is-visited .hub-pill-check {
+  display: inline;
+}
+
+.hub-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hub-nav-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 200, 117, 0.45);
+  background: linear-gradient(180deg, #1b2b4a 0%, #101a30 100%);
+  color: #f8e5ad;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hub-nav-circle:hover,
+.hub-nav-circle:focus-visible {
+  transform: scale(1.06);
+  border-color: #fff4cc;
+  outline: none;
+}
+
+.hub-nav-circle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hub-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 6px 18px;
+  margin-bottom: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 208, 122, 0.52);
+  background: linear-gradient(180deg, rgba(16, 28, 52, 0.92) 0%, rgba(9, 17, 34, 0.96) 100%);
+  box-shadow:
+    0 8px 22px rgba(4, 9, 24, 0.34),
+    0 0 20px rgba(239, 208, 122, 0.16),
+    inset 0 1px 0 rgba(255, 248, 224, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hub-progress-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hp-pip {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1.15px solid rgba(239, 208, 122, 0.62);
+  background: transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hp-pip.is-lit {
+  background: linear-gradient(135deg, #fff6cf 0%, #f0c969 65%, #d69c36 100%);
+  border-color: #fff6d6;
+  box-shadow: 0 0 10px rgba(246, 212, 124, 0.85);
+  transform: rotate(45deg) scale(1.1);
+}
+
+.hub-progress-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(239, 208, 122, 0.32);
+}
+
+.hub-progress-text {
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 222, 0.9);
+  text-shadow: none;
+}
+
+.hub-progress-text strong {
+  color: #f8de96;
+  font-weight: 700;
+}
+
+.hub-progress-text .hp-slash {
+  color: rgba(239, 208, 122, 0.65);
+}
+
+/* Elegant Shared Placeholder Scenes for Vagón 4 (Canción) & Vagón 5 (Carta) */
+.scene-chapter-placeholder {
+  position: relative;
+  z-index: 22;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.chapter-preview-card {
+  width: min(520px, 100%);
+  padding: clamp(28px, 4.4vw, 42px) clamp(24px, 4vw, 38px);
+  border-radius: 24px;
+  border: 1.5px solid rgba(236, 200, 117, 0.56);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(236, 200, 117, 0.12) 0%, transparent 66%),
+    linear-gradient(170deg, rgba(20, 32, 58, 0.9) 0%, rgba(10, 18, 34, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 32px 72px rgba(2, 6, 18, 0.68), inset 0 1px 0 rgba(255, 248, 224, 0.2);
+}
+
+.chapter-preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (max-width: 920px) {
+  .hub-pin-sub,
+  #hub-overview-btn {
+    display: none;
+  }
+
+  .hub-pill-label {
+    display: none;
+  }
+
+  .hub-coach-pin {
+    padding: 5px 10px 5px 6px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hub-title {
+    font-size: 1.72rem;
+  }
+
+  .hub-year-num {
+    font-size: 2rem;
+  }
+
+  .hub-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* =========================================================
+   UNLOCKED 2027 FINALE DOCK (Replaces ALL Hub Controls once 5/5 visited)
+   ========================================================= */
+
+.hub-finale-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  margin-bottom: clamp(4px, 1.4vh, 14px);
+}
+
+.hub-finale-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 212, 134, 0.56);
+  background: rgba(12, 21, 40, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-crest);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  color: rgba(244, 224, 174, 0.88);
+  box-shadow: 0 10px 26px rgba(4, 9, 22, 0.44);
+}
+
+.hub-finale-year-badge strong {
+  color: #fff6d6;
+  font-weight: 700;
+  text-shadow: 0 0 14px rgba(248, 214, 128, 0.72);
+}
+
+.hub-finale-arrow {
+  color: #f0c66c;
+}
+
+.hub-finale-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  border: 1.5px solid #fff7dc;
+  background: linear-gradient(135deg, #fff1c2 0%, #ecc264 46%, #cc9330 100%);
+  color: #131c30;
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 1.4vw, 1.04rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 16px 42px rgba(5, 11, 26, 0.54),
+    0 0 38px rgba(244, 206, 114, 0.52),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, box-shadow 0.28s ease;
+}
+
+.hub-finale-cta:hover,
+.hub-finale-cta:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow:
+    0 22px 48px rgba(5, 11, 26, 0.6),
+    0 0 54px rgba(255, 224, 134, 0.72),
+    inset 0 2px 0 rgba(255, 255, 255, 0.94);
+  outline: none;
+}
+
+.hub-finale-cta svg {
+  width: 17px;
+  height: 17px;
+}
+
+.hub-finale-cta-star {
+  font-size: 0.92rem;
+  color: #5e3b06;
+}
+
+.hub-finale-cta-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.58) 48%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  animation: finaleSheenSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes finaleSheenSweep {
+  0%, 58% { transform: translateX(-130%); }
+  100% { transform: translateX(135%); }
+}
+
+.hub-reopen-link {
+  background: none;
+  border: none;
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(22, 36, 64, 0.78);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.hub-reopen-link:hover,
+.hub-reopen-link:focus-visible {
+  color: #0b1428;
+  outline: none;
+}
+
+.hub-mini-finale-btn {
+  padding-inline: 16px;
+}
+
+/* =========================================================
+   GRAND FINALE 2027 SCENE (3D Train Below + Smoke-Born Mini Keepsake Cards)
+   ========================================================= */
+
+.scene-finale {
+  position: relative;
+  z-index: 22;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(22px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.finale-header {
+  text-align: center;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: clamp(4px, 1.4vh, 14px);
+  pointer-events: auto;
+}
+
+.finale-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.04;
+  background: linear-gradient(180deg, #fffdf2 0%, #f8e2a2 58%, #dfa844 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(5, 10, 24, 0.72));
+}
+
+.finale-subtitle {
+  position: relative;
+  margin: 2px auto 0;
+  max-width: 50ch;
+  padding: 0 12px 11px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.72vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0.012em;
+  color: #fff6df;
+  text-shadow:
+    0 2px 18px rgba(4, 9, 22, 0.88),
+    0 0 26px rgba(239, 208, 122, 0.24);
+}
+
+.finale-subtitle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(155px, 44%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 214, 132, 0.56), transparent);
+}
+
+/* Single-Phrase Smoke-Born Starlight Stage — floats high in the starry sky WELL ABOVE the 3D locomotive! */
+.finale-poetic-stage {
+  position: relative;
+  width: min(760px, 94vw);
+  min-height: clamp(148px, 24vh, 210px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  margin: clamp(8px, 3vh, 28px) auto auto;
+  padding: 12px 18px;
+  pointer-events: auto;
+}
+
+/* Soft vaporous starlight halo breathing behind the single active phrase */
+.finale-poetic-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(580px, 90vw);
+  height: 150px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 50%,
+    rgba(246, 214, 134, 0.14) 0%,
+    rgba(12, 22, 46, 0.34) 52%,
+    transparent 82%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.finale-slide {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  will-change: transform, opacity, filter;
+}
+
+.finale-line {
+  margin: 0;
+  max-width: 34ch;
+  padding: 0.06em 0.18em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.52rem, 3.1vw, 2.38rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.012em;
+  background: linear-gradient(180deg, #fffef8 0%, #faebc2 62%, #e6be6c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(4, 9, 22, 0.92)) drop-shadow(0 0 26px rgba(246, 212, 128, 0.34));
+}
+
+.finale-star-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(190px, 48vw);
+}
+
+.finale-star-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 212, 134, 0.65), transparent);
+}
+
+.finale-star-rule i {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: #f8de96;
+  text-shadow: 0 0 14px rgba(248, 214, 128, 0.8);
+}
+
+.finale-climax {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22em 0.34em;
+  cursor: pointer;
+}
+
+.finale-climax-prefix {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  color: #fff8e4;
+  text-shadow:
+    0 4px 24px rgba(4, 9, 22, 0.94),
+    0 0 32px rgba(246, 212, 128, 0.42);
+}
+
+.finale-climax-name {
+  display: inline-block;
+  font-family: "Great Vibes", var(--font-display), cursive;
+  font-size: clamp(2.85rem, 5.6vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.38;
+  padding: 0.14em 0.36em;
+  margin: -0.18em -0.22em;
+  background: linear-gradient(180deg, #fffef6 0%, #fae4a6 52%, #e0a942 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(246, 206, 108, 0.62));
+}
+
+.finale-newyear-hero {
+  margin: 0;
+  padding: 0.08em 0.22em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.45rem, 5.4vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #ffffff 0%, #fff0c2 46%, #e8b44c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(4, 9, 22, 0.92)) drop-shadow(0 0 36px rgba(248, 212, 118, 0.56));
+}
+
+.finale-signoff-slide {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.finale-signoff-prefix {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  color: rgba(255, 246, 224, 0.92);
+  text-shadow: 0 2px 18px rgba(4, 9, 22, 0.92);
+}
+
+.finale-signoff-name {
+  display: inline-block;
+  font-family: "Great Vibes", var(--font-display), cursive;
+  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.38;
+  padding: 0.14em 0.36em;
+  margin: -0.18em -0.22em;
+  background: linear-gradient(180deg, #fffef6 0%, #fae4a6 52%, #e0a942 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(246, 206, 108, 0.52));
+}
+
+.finale-signoff {
+  margin: 4px 0 0;
+  font-family: var(--font-crest);
+  font-size: clamp(0.6rem, 0.95vw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(248, 224, 166, 0.86);
+  text-shadow: 0 2px 14px rgba(4, 9, 22, 0.9);
+}
+
+.finale-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .finale-poetic-stage {
+    min-height: 150px;
+    margin-top: 12px;
+  }
+
+  .finale-line {
+    font-size: 1.32rem;
+  }
+}

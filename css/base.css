@@ -1,0 +1,412 @@
+:root {
+  /* Core Palette — Luminous Twilight Starry Sky (evolved from 2026 #1B2735 -> #090A0F) */
+  --sky-zenith: #0d1628;
+  --sky-mid: #172642;
+  --sky-horizon: #263d5e;
+  --ticket-paper: #17233b;
+  --ticket-paper-deep: #101a2e;
+  --ticket-ivory: #f8efd9;
+  --ticket-muted: rgba(244, 236, 218, 0.78);
+  --brass-gold: #ecc875;
+  --brass-soft: rgba(236, 200, 117, 0.36);
+  --brass-bright: #fff3cc;
+  --ember-warm: #d48a70;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-crest: "Cinzel", Georgia, serif;
+
+  /* Elevation */
+  --shadow-ticket: 0 28px 64px rgba(2, 5, 14, 0.72), 0 0 42px rgba(228, 189, 109, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--sky-zenith);
+  color: var(--ticket-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient Stage */
+.stage-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sky-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 62% at 50% 102%, #2c466b 0%, #1b2d4a 36%, #111c33 68%, #0b1324 100%);
+}
+
+/* Soft Dreamy Nebula Clouds in Original Blue / Silver-Gold Tones */
+.sky-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+}
+
+.sky-nebula-left {
+  top: 6%;
+  left: -10%;
+  width: min(680px, 78vw);
+  height: min(420px, 52vh);
+  background: radial-gradient(circle, rgba(78, 122, 182, 0.36) 0%, rgba(44, 72, 120, 0.14) 52%, transparent 74%);
+  animation: nebulaDriftLeft 22s ease-in-out infinite alternate;
+}
+
+.sky-nebula-right {
+  top: 14%;
+  right: -12%;
+  width: min(640px, 72vw);
+  height: min(400px, 48vh);
+  background: radial-gradient(circle, rgba(114, 134, 194, 0.28) 0%, rgba(236, 200, 117, 0.09) 46%, transparent 74%);
+  animation: nebulaDriftRight 26s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDriftLeft {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 0.52;
+  }
+}
+
+@keyframes nebulaDriftRight {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.32;
+  }
+  to {
+    transform: translate3d(-5%, 2%, 0) scale(0.96);
+    opacity: 0.46;
+  }
+}
+
+/* Soft Moonlight Halo near Top-Right */
+.sky-moon-glow {
+  position: absolute;
+  top: -8%;
+  right: 6%;
+  width: min(520px, 68vw);
+  height: min(520px, 68vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 238, 255, 0.18) 0%,
+    rgba(148, 182, 232, 0.08) 38%,
+    transparent 70%
+  );
+  filter: blur(22px);
+}
+
+.horizon-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -95px;
+  width: min(1200px, 145vw);
+  height: 280px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(236, 200, 117, 0.22) 0%,
+    rgba(116, 156, 212, 0.16) 42%,
+    transparent 74%
+  );
+  filter: blur(22px);
+}
+
+/* Discreet Top-Left Corner Signature (balances top-right music button) */
+.corner-signature {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top));
+  left: max(22px, env(safe-area-inset-left));
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.72;
+}
+
+.corner-sig-star {
+  font-size: 0.68rem;
+  color: var(--brass-gold);
+}
+
+.corner-sig-text {
+  font-family: var(--font-crest);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--ticket-ivory);
+}
+
+.corner-sig-year {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(236, 200, 117, 0.74);
+  padding-left: 8px;
+  border-left: 1px solid rgba(236, 200, 117, 0.26);
+}
+
+.sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.magic-particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 28;
+  pointer-events: none;
+  display: block;
+}
+
+/* Dreamy Layered Night Mist / Neblina */
+.horizon-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(180px, 34vh, 320px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mist-band {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  border-radius: 50%;
+  filter: blur(28px);
+  will-change: transform, opacity;
+}
+
+/* Soft luminous silver-blue upper cloud veil */
+.mist-band-back {
+  bottom: 24%;
+  height: 155px;
+  background:
+    radial-gradient(ellipse 32% 72% at 20% 62%, rgba(164, 198, 240, 0.2) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 78% at 52% 58%, rgba(212, 228, 250, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 68% at 82% 64%, rgba(236, 206, 138, 0.12) 0%, transparent 72%);
+  animation: mistDriftSlow 28s ease-in-out infinite alternate;
+}
+
+/* Rich mid-layer twilight fog with subtle warm champagne glow */
+.mist-band-mid {
+  bottom: 2%;
+  height: 145px;
+  filter: blur(24px);
+  background:
+    radial-gradient(ellipse 28% 82% at 14% 72%, rgba(122, 160, 212, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 34% 88% at 44% 76%, rgba(242, 210, 136, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 32% 84% at 72% 70%, rgba(138, 174, 224, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 26% 74% at 92% 76%, rgba(188, 212, 244, 0.16) 0%, transparent 72%);
+  animation: mistDriftMid 21s ease-in-out infinite alternate-reverse;
+}
+
+/* Discreet Solid Moonlit Snowdrifts along the bottom horizon */
+.horizon-snow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(58px, 10.5vh, 98px);
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 -6px 18px rgba(196, 222, 252, 0.22));
+}
+
+/* Subtle bottom depth gradient so mist glows naturally instead of washing out */
+.mist-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 23, 42, 0.56) 0%,
+    rgba(19, 34, 60, 0.24) 38%,
+    transparent 100%
+  );
+}
+
+@keyframes mistDriftSlow {
+  from {
+    transform: translate3d(-4%, 6px, 0) scale(1);
+    opacity: 0.78;
+  }
+  to {
+    transform: translate3d(5%, -6px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes mistDriftMid {
+  from {
+    transform: translate3d(-5%, -4px, 0) scale(1.03);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(4%, 8px, 0) scale(0.98);
+    opacity: 1;
+  }
+}
+
+@keyframes mistDriftFront {
+  from {
+    transform: translate3d(-3%, 2px, 0);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate3d(4%, -4px, 0);
+    opacity: 0.96;
+  }
+}
+
+/* Minimal Floating Music Toggle */
+.music-toggle {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 200, 117, 0.42);
+  background: rgba(15, 25, 45, 0.58);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #f6df9d;
+  box-shadow: 0 6px 20px rgba(6, 12, 26, 0.4);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.35s ease;
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  transform: scale(1.06);
+  border-color: rgba(255, 243, 204, 0.85);
+  background: rgba(23, 36, 62, 0.8);
+  outline: none;
+}
+
+.music-toggle:focus-visible {
+  box-shadow: 0 0 0 2px #0f192d, 0 0 0 4px #ecc875;
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.music-bars span {
+  display: block;
+  width: 2.2px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: height 0.25s ease, opacity 0.25s ease;
+}
+
+.music-toggle.is-playing .music-bars span {
+  animation: musicWave 1.15s ease-in-out infinite;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(4) {
+  animation-delay: 0.54s;
+}
+
+.music-toggle.is-muted .music-bars span {
+  height: 3px;
+  opacity: 0.48;
+  animation: none;
+}
+
+@keyframes musicWave {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+/* Main Experience Shell */
+.experience-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 3.2vh, 42px) clamp(16px, 4vw, 40px);
+}
+
+.scene {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

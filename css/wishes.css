@@ -1,0 +1,1947 @@
+/* =========================================================
+   STEP 3 — WISHES STATION
+   Act A: 3D Golden Card Fan (Mano de póker dorada — 2026 wishes)
+   Act B: 12 Interactive Floating Golden Sky Lanterns for 2027
+   ========================================================= */
+
+.scene-wishes {
+  position: relative;
+  z-index: 22;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vh, 24px) 0 clamp(18px, 3vh, 34px);
+}
+
+.wishes-act {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vh, 18px);
+}
+
+.wishes-act-fan {
+  height: 100%;
+  justify-content: space-between;
+  gap: clamp(6px, 1.4vh, 14px);
+  padding: clamp(6px, 1.4vh, 14px) 0 clamp(22px, 4.4vh, 46px);
+}
+
+/* Full-screen Three.js 3D Library & Gallery Stages at root level (100vw x 100dvh!) */
+.library-stage,
+.gallery-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.library-3d-canvas,
+.gallery-3d-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.library-vignette,
+.gallery-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 76% 68% at 50% 48%, transparent 38%, rgba(8, 5, 10, 0.56) 100%);
+}
+
+/* Shared poetic header */
+.wishes-header {
+  text-align: center;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+}
+
+.wishes-kicker {
+  font-family: var(--font-crest);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 214, 142, 0.88);
+  text-shadow: 0 0 18px rgba(236, 200, 117, 0.35);
+}
+
+.wishes-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 200, 117, 0.44);
+  background: rgba(14, 24, 44, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8e5ad;
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.wishes-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.82rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: #fff8e8;
+  text-shadow: 0 4px 28px rgba(6, 12, 26, 0.72), 0 0 32px rgba(236, 200, 117, 0.22);
+}
+
+.wishes-subtitle {
+  position: relative;
+  margin: 2px auto 0;
+  max-width: 56ch;
+  padding: 0 12px 11px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.06rem, 1.65vw, 1.26rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0.012em;
+  color: #fff6df;
+  text-shadow:
+    0 2px 18px rgba(4, 9, 22, 0.88),
+    0 0 24px rgba(239, 208, 122, 0.24);
+}
+
+.wishes-subtitle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(150px, 42%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 214, 132, 0.56), transparent);
+}
+
+/* =========================================================
+   ACT A — 3D GOLDEN CARD FAN + GUIDE CARD + CENTERED SPOTLIGHT
+   ========================================================= */
+
+/* Elegant Instruction & Color-Key Guide Card right above the fan */
+.fan-guide-card {
+  position: relative;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px 11px;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 200, 117, 0.48);
+  background:
+    radial-gradient(ellipse 80% 100% at 50% 0%, rgba(236, 200, 117, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(22, 36, 62, 0.88) 0%, rgba(12, 20, 38, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 14px 32px rgba(4, 9, 22, 0.48),
+    inset 0 1px 0 rgba(255, 248, 224, 0.22);
+  max-width: min(740px, 100%);
+  text-align: center;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fan-guide-card.is-hidden-stacked {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  pointer-events: none;
+}
+
+.fan-guide-prompt {
+  margin: 0;
+  font-family: var(--font-crest);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f8e5ad;
+}
+
+.fan-guide-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.74rem;
+  color: rgba(232, 240, 255, 0.84);
+}
+
+.fg-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fg-key strong {
+  font-weight: 600;
+  color: #fffaf0;
+}
+
+.fg-key em {
+  font-style: normal;
+  font-family: var(--font-crest);
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8e5ad;
+  margin-left: 2px;
+}
+
+.fg-done strong { color: #f8dc8c; }
+.fg-evolved strong { color: #ff9eb0; }
+.fg-pending strong { color: #b9d4ff; }
+
+.fg-sep {
+  opacity: 0.35;
+}
+
+/* Full-screen Centered Heirloom Keepsake Card Viewer */
+.fan-spotlight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse 52% 52% at 50% 48%, rgba(28, 44, 76, 0.45) 0%, rgba(5, 10, 22, 0.84) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.fan-spotlight-card {
+  --fs-accent: #b8892b;
+  --fs-accent-soft: rgba(184, 137, 43, 0.34);
+  --fs-band: linear-gradient(145deg, #2a1f0a 0%, #4d3812 100%);
+  --fs-seal-bg: radial-gradient(circle at 34% 28%, #f8e29d 0%, #c9922c 62%, #8c6010 100%);
+  --fs-seal-fg: #1c1406;
+  --fs-paper-top: #fdf8eb;
+  --fs-paper-mid: #f7ebd0;
+  --fs-paper-bot: #ebd39f;
+  --fs-ink: #1e160a;
+  --fs-muted: rgba(88, 66, 26, 0.78);
+  --fs-glow: rgba(246, 208, 114, 0.42);
+
+  position: relative;
+  width: min(414px, 92vw);
+  height: clamp(500px, 72vh, 556px);
+  max-height: 86dvh;
+  padding: 22px 26px 20px;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 245, 214, 0.92);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 88, 30, 0.022) 0px,
+      rgba(120, 88, 30, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse 88% 58% at 50% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 65%),
+    linear-gradient(164deg, var(--fs-paper-top) 0%, var(--fs-paper-mid) 54%, var(--fs-paper-bot) 100%);
+  color: var(--fs-ink);
+  box-shadow:
+    0 40px 92px rgba(2, 6, 18, 0.82),
+    0 0 0 1px var(--fs-accent),
+    0 0 68px var(--fs-glow),
+    inset 0 2px 0 rgba(255, 254, 248, 0.96),
+    inset 0 -10px 26px rgba(122, 88, 32, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  cursor: default;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.fan-spotlight-card.status-evolved {
+  --fs-accent: #8f1d36;
+  --fs-accent-soft: rgba(143, 29, 54, 0.3);
+  --fs-band: linear-gradient(145deg, #7a142a 0%, #b12744 100%);
+  --fs-seal-bg: radial-gradient(circle at 34% 28%, #d94a68 0%, #941934 62%, #590c1c 100%);
+  --fs-seal-fg: #fff4f6;
+  --fs-paper-top: #fff6f7;
+  --fs-paper-mid: #fae7ea;
+  --fs-paper-bot: #f0ccd3;
+  --fs-ink: #2b0f16;
+  --fs-muted: rgba(116, 36, 54, 0.76);
+  --fs-glow: rgba(224, 68, 98, 0.42);
+}
+
+.fan-spotlight-card.status-pending {
+  --fs-accent: #244070;
+  --fs-accent-soft: rgba(36, 64, 112, 0.3);
+  --fs-band: linear-gradient(145deg, #132548 0%, #2a4980 100%);
+  --fs-seal-bg: radial-gradient(circle at 34% 28%, #4b74b8 0%, #203b6b 64%, #0f1d3a 100%);
+  --fs-seal-fg: #edf4ff;
+  --fs-paper-top: #f7faff;
+  --fs-paper-mid: #e6eefb;
+  --fs-paper-bot: #cfddf5;
+  --fs-ink: #0f1c36;
+  --fs-muted: rgba(34, 58, 102, 0.76);
+  --fs-glow: rgba(102, 152, 224, 0.4);
+}
+
+/* Continuous Brushed-Gold Foil Reflection Sweep (exact Golden Ticket light craft!) */
+.fs-paper-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.fs-paper-sheen::after {
+  content: "";
+  position: absolute;
+  top: -28%;
+  bottom: -28%;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 252, 238, 0.08) 26%,
+    rgba(255, 255, 255, 0.56) 49%,
+    rgba(255, 246, 210, 0.16) 68%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  animation: cardFoilSweep 5.8s cubic-bezier(0.36, 0, 0.22, 1) infinite;
+}
+
+.fan-spotlight-card.is-glinting .fs-paper-sheen::after {
+  animation: cardFoilSweep 5.8s cubic-bezier(0.36, 0, 0.22, 1) infinite;
+}
+
+@keyframes cardFoilSweep {
+  0% { transform: translate3d(-160%, 0, 0) skewX(-18deg); opacity: 0; }
+  8% { opacity: 1; }
+  36% { transform: translate3d(320%, 0, 0) skewX(-18deg); opacity: 1; }
+  44%, 100% { transform: translate3d(320%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+
+.fs-inner-frame {
+  position: absolute;
+  inset: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--fs-accent-soft);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px color-mix(in srgb, var(--fs-accent) 16%, transparent);
+  pointer-events: none;
+}
+
+.fs-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: var(--fs-accent);
+  opacity: 0.78;
+}
+
+.fs-tl { top: -1px; left: -1px; }
+.fs-tr { top: -1px; right: -1px; }
+.fs-bl { bottom: -1px; left: -1px; }
+.fs-br { bottom: -1px; right: -1px; }
+
+.fs-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 6;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--fs-muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.fs-close-btn:hover,
+.fs-close-btn:focus-visible {
+  color: var(--fs-ink);
+  background: rgba(0, 0, 0, 0.06);
+  transform: scale(1.08);
+  outline: none;
+}
+
+/* Playing-Card Top Row */
+.fs-card-top {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 26px 0 6px;
+}
+
+.fs-corner-num,
+.fs-corner-roman {
+  font-family: var(--font-crest);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--fs-accent);
+  min-width: 26px;
+}
+
+.fs-corner-num { text-align: left; }
+.fs-corner-roman { text-align: right; }
+
+.fs-status-tag {
+  font-family: var(--font-crest);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fs-accent);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--fs-accent-soft);
+}
+
+/* Centerpiece directly on vellum — strictly fixed height, never resizes between cards! */
+.fs-card-center {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 10px 4px;
+}
+
+.fs-seal-medallion {
+  position: relative;
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--fs-seal-bg);
+  color: var(--fs-seal-fg);
+  border: 2px solid rgba(255, 250, 238, 0.78);
+  box-shadow:
+    0 10px 24px rgba(10, 14, 24, 0.24),
+    0 0 28px var(--fs-glow),
+    inset 0 2px 5px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.26);
+}
+
+.fs-seal-medallion .wish-emblem-svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.fs-seal-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed var(--fs-accent-soft);
+  pointer-events: none;
+}
+
+.fs-title {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.66rem, 3.1vw, 2.06rem);
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--fs-ink);
+  letter-spacing: -0.01em;
+}
+
+.fs-ornamental-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 68%;
+  flex-shrink: 0;
+  color: var(--fs-accent);
+  opacity: 0.75;
+}
+
+.fs-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fs-accent), transparent);
+}
+
+.fs-rule-diamond {
+  font-size: 0.62rem;
+}
+
+.fs-note {
+  margin: 0;
+  flex: 0 1 auto;
+  max-width: 334px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 0 6px;
+  font-family: "Lora", var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(0.84rem, 1.14vw, 0.91rem);
+  font-weight: 400;
+  line-height: 1.54;
+  color: var(--fs-ink);
+  opacity: 0.92;
+  white-space: pre-line;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fs-accent-soft) transparent;
+}
+
+/* Clean Card Footer */
+.fs-card-footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fs-accent-soft);
+}
+
+.fs-num {
+  font-family: var(--font-crest);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fs-muted);
+}
+
+.fs-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fs-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--fs-accent-soft);
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--fs-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.fs-nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fs-nav-btn:hover:not(:disabled),
+.fs-nav-btn:focus-visible:not(:disabled) {
+  transform: scale(1.07);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--fs-accent);
+  outline: none;
+}
+
+.fs-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.fs-nav-btn.is-finish-next {
+  background: var(--fs-band);
+  color: #fff6dc;
+  border-color: var(--fs-accent);
+  box-shadow: 0 6px 18px var(--fs-glow);
+}
+
+.fs-back-btn {
+  flex: 1;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--fs-accent);
+  background: var(--fs-band);
+  color: #fff7e2;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 16, 30, 0.22);
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fs-back-btn:hover,
+.fs-back-btn:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  outline: none;
+}
+
+.fan-spotlight-card.is-last-card .fs-back-btn {
+  background: linear-gradient(135deg, #f8e5ad 0%, #e4bc63 55%, #c9922c 100%);
+  color: #161108;
+  border-color: #fff6d6;
+  box-shadow: 0 8px 24px rgba(201, 146, 44, 0.42);
+}
+
+.card-fan-stage {
+  position: relative;
+  z-index: 45;
+  width: min(1080px, 100%);
+  height: clamp(270px, 43vh, 368px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  margin-top: clamp(4px, 1.4vh, 14px);
+}
+
+.card-fan-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.fan-deck-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  z-index: 56;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 212, 134, 0.62);
+  background: linear-gradient(180deg, rgba(22, 34, 58, 0.92) 0%, rgba(11, 18, 34, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff2cc;
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(2, 6, 18, 0.65), 0 0 26px rgba(246, 208, 118, 0.28);
+  transition: opacity 0.35s ease, transform 0.3s ease, border-color 0.25s ease;
+}
+
+.fan-deck-prompt:hover,
+.fan-deck-prompt:focus-visible {
+  border-color: #fff7dc;
+  transform: translateX(-50%) translateY(-2px);
+  outline: none;
+}
+
+.card-fan-stage:not(.is-stacked) .fan-deck-prompt {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+}
+
+/* Individual 3D Two-Sided Collector's Wish Card */
+.fan-card {
+  --card-w: 164px;
+  --card-h: 242px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) * -0.5);
+  margin-top: calc(var(--card-h) * -0.5);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  perspective: 1200px;
+  transform-origin: center 140%;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+
+.fan-card:focus-visible {
+  outline: none;
+}
+
+.fan-card:focus-visible .fan-card-face-front {
+  box-shadow: 0 0 0 2px #0d1628, 0 0 0 4px #fff3cc, 0 20px 44px rgba(3, 8, 22, 0.72);
+}
+
+.fan-card.is-flipped {
+  z-index: 55 !important;
+  cursor: default;
+}
+
+.fan-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fan-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 12px;
+  text-align: left;
+}
+
+/* Engraved double-hairline inner frame + Art-Deco corner flourishes */
+.fan-card-frame {
+  position: absolute;
+  inset: 7px;
+  border-radius: 9px;
+  border: 1px solid var(--fc-trim, currentColor);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 3.75px color-mix(in srgb, var(--fc-trim, currentColor) 36%, transparent);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fc-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  color: var(--fc-trim, currentColor);
+}
+
+.fc-c-tl { top: -1px; left: -1px; }
+.fc-c-tr { top: -1px; right: -1px; }
+.fc-c-bl { bottom: -1px; left: -1px; }
+.fc-c-br { bottom: -1px; right: -1px; }
+
+.fc-watermark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--fc-trim, currentColor);
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Continuous staggered satin-gold foil reflection sweep across every poker card (echoes Golden Ticket!) */
+.fan-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.fan-card-sheen::after {
+  content: "";
+  position: absolute;
+  top: -28%;
+  bottom: -28%;
+  left: 0;
+  width: 48%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 252, 238, 0.06) 24%,
+    rgba(255, 255, 255, 0.36) 49%,
+    rgba(255, 244, 206, 0.12) 68%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  animation: cardFoilSweep 6.4s cubic-bezier(0.36, 0, 0.22, 1) infinite;
+  animation-delay: var(--card-sweep-delay, 0s);
+}
+
+.fan-card.status-done .fan-card-sheen::after {
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 254, 245, 0.14) 24%,
+    rgba(255, 255, 255, 0.64) 49%,
+    rgba(255, 248, 220, 0.18) 68%,
+    transparent 100%
+  );
+}
+
+/* ---- FRONT FACE (Playing/Tarot Card Aesthetic per 2026 State) ---- */
+.fan-card-face-front {
+  box-shadow:
+    -8px 16px 32px rgba(2, 7, 20, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Cumplido — Brushed Champagne-Gold Foil Stock */
+.fan-card.status-done .fan-card-face-front {
+  --fc-trim: #5c3e0a;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse 92% 64% at 28% 10%, rgba(255, 253, 238, 0.76) 0%, transparent 62%),
+    linear-gradient(155deg, #fae8b4 0%, #e5be63 52%, #bf8726 100%);
+  border: 1.6px solid #fff8df;
+  color: #1c1406;
+  box-shadow:
+    -10px 18px 38px rgba(2, 7, 20, 0.66),
+    0 0 30px rgba(246, 208, 114, 0.4),
+    inset 0 1.5px 0 rgba(255, 255, 248, 0.94);
+}
+
+/* Creo que se cumplieron — Royal Velvet Burgundy-Crimson with Champagne-Gold Foil */
+.fan-card.status-evolved .fan-card-face-front {
+  --fc-trim: #efd07a;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 226, 174, 0.03) 0px,
+      rgba(255, 226, 174, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse 90% 56% at 30% 10%, rgba(212, 62, 92, 0.36) 0%, transparent 62%),
+    linear-gradient(158deg, #8b1a33 0%, #5a0d1f 55%, #340611 100%);
+  border: 1.55px solid #efd07a;
+  color: #fff3da;
+  box-shadow:
+    -10px 18px 38px rgba(2, 7, 20, 0.7),
+    0 0 26px rgba(210, 58, 92, 0.32),
+    inset 0 1.5px 0 rgba(255, 236, 186, 0.46);
+}
+
+/* Aún nos espera — Deep Orient-Express Midnight Sapphire with Champagne-Gold Foil */
+.fan-card.status-pending .fan-card-face-front {
+  --fc-trim: #e8c770;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(232, 199, 112, 0.028) 0px,
+      rgba(232, 199, 112, 0.028) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse 90% 58% at 30% 12%, rgba(76, 126, 212, 0.24) 0%, transparent 62%),
+    linear-gradient(158deg, #1b3058 0%, #101e3b 56%, #081022 100%);
+  border: 1.5px solid rgba(239, 208, 122, 0.78);
+  color: #f6ecd2;
+  box-shadow:
+    -10px 18px 36px rgba(2, 7, 20, 0.72),
+    0 0 22px rgba(239, 208, 122, 0.16),
+    inset 0 1.5px 0 rgba(255, 244, 212, 0.34);
+}
+
+/* Authentic Symmetrical Playing-Card Corner Indices (top-left & inverted bottom-right) */
+.fc-corner-index {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 2px;
+  color: var(--fc-trim, currentColor);
+}
+
+.fc-idx-tl {
+  top: 13px;
+  left: 13px;
+}
+
+.fc-idx-br {
+  bottom: 13px;
+  right: 13px;
+  transform: rotate(180deg);
+}
+
+.fc-idx-num {
+  font-family: var(--font-crest);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.fc-idx-suit {
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.fc-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  margin: auto 0;
+  padding: 0 14px;
+}
+
+.fc-roman {
+  font-family: var(--font-crest);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--fc-trim, currentColor);
+  opacity: 0.85;
+}
+
+.fc-medallion {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--fc-trim, currentColor) 55%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--fc-trim, currentColor) 18%, transparent), transparent 72%);
+  display: grid;
+  place-items: center;
+  color: var(--fc-trim, currentColor);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 3.6px color-mix(in srgb, var(--fc-trim, currentColor) 26%, transparent);
+}
+
+.fc-medallion .wish-emblem-svg,
+.fc-ornament {
+  width: 24px;
+  height: 24px;
+  display: block;
+  opacity: 0.94;
+}
+
+.fc-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.fc-center-rule {
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fc-trim, currentColor), transparent);
+  opacity: 0.68;
+}
+
+.fc-status-label {
+  font-family: var(--font-crest);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fc-trim, currentColor);
+  opacity: 0.85;
+}
+
+/* ---- BACK FACE (Heirloom Warm Ivory Parchment — revealed on 3D flip!) ---- */
+.fan-card-face-back {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(154, 116, 46, 0.025) 0px,
+      rgba(154, 116, 46, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 254, 248, 0.96) 0%, transparent 65%),
+    linear-gradient(158deg, #fdf8ec 0%, #f5e7ca 55%, #e8d0a0 100%);
+  border: 1.8px solid #e4bc63;
+  color: #162033;
+  padding: 15px 14px 13px;
+  box-shadow:
+    0 34px 72px rgba(2, 6, 18, 0.82),
+    0 0 48px rgba(246, 212, 128, 0.34),
+    inset 0 2px 0 rgba(255, 254, 248, 0.95);
+  align-items: center;
+  text-align: center;
+}
+
+.fan-card.status-evolved .fan-card-face-back {
+  border-color: #d88ca1;
+  box-shadow:
+    0 34px 72px rgba(2, 6, 18, 0.82),
+    0 0 44px rgba(232, 152, 176, 0.34),
+    inset 0 2px 0 rgba(255, 254, 248, 0.95);
+}
+
+.fan-card.status-pending .fan-card-face-back {
+  border-color: #b4c8e8;
+  box-shadow:
+    0 34px 72px rgba(2, 6, 18, 0.82),
+    0 0 38px rgba(154, 190, 242, 0.28),
+    inset 0 2px 0 rgba(255, 254, 248, 0.95);
+}
+
+.fb-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-crest);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #1b2b4a, #101a30);
+  color: #f8e5ad;
+}
+
+.fan-card.status-done .fb-badge {
+  background: linear-gradient(135deg, #d8a238, #b27d1c);
+  color: #fffdf6;
+}
+
+.fan-card.status-evolved .fb-badge {
+  background: linear-gradient(135deg, #8e3650, #5c1e32);
+  color: #fff2f6;
+}
+
+.fb-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin: auto 0;
+}
+
+.fb-num {
+  font-family: var(--font-crest);
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  color: rgba(132, 96, 36, 0.72);
+}
+
+.fb-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.08;
+  color: #10192d;
+}
+
+.fb-divider {
+  width: 28px;
+  height: 1px;
+  background: rgba(154, 116, 46, 0.48);
+}
+
+.fb-note {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.32;
+  color: #24304a;
+}
+
+.fb-close-hint {
+  position: relative;
+  z-index: 2;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(22, 32, 51, 0.52);
+  cursor: pointer;
+}
+
+/* Fan Footer Chrome */
+.fan-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 12;
+}
+
+.fan-hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: rgba(255, 243, 204, 0.78);
+  text-shadow: 0 2px 10px rgba(6, 12, 26, 0.8);
+}
+
+.fan-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.const-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 200, 117, 0.42);
+  background: rgba(16, 26, 48, 0.58);
+  color: #f8e5ad;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.const-nav-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.const-nav-btn:hover,
+.const-nav-btn:focus-visible {
+  transform: scale(1.08);
+  border-color: rgba(255, 243, 204, 0.88);
+  background: rgba(28, 44, 76, 0.82);
+  outline: none;
+}
+
+.constellation-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: rgba(226, 236, 255, 0.7);
+  letter-spacing: 0.03em;
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-item em {
+  font-style: normal;
+  font-family: var(--font-crest);
+  font-size: 0.66rem;
+  color: rgba(248, 232, 192, 0.92);
+}
+
+.leg-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.leg-done {
+  background: #f4ce6e;
+  box-shadow: 0 0 8px rgba(244, 206, 110, 0.8);
+}
+
+.leg-evolved {
+  background: #e34a66;
+  box-shadow: 0 0 9px rgba(227, 74, 102, 0.85);
+}
+
+.leg-pending {
+  background: #4770b2;
+  border: 1.3px solid rgba(186, 214, 255, 0.82);
+  box-shadow: 0 0 8px rgba(102, 148, 220, 0.55);
+}
+
+.leg-sep {
+  opacity: 0.35;
+}
+
+/* Shared primary golden pill CTA for Wishes scene */
+.wishes-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 224, 0.92);
+  background: linear-gradient(135deg, #f8e5ad 0%, #e4bc63 55%, #cf9a3f 100%);
+  color: #101829;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(5, 11, 24, 0.5),
+    0 0 30px rgba(236, 200, 117, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wishes-cta-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wishes-cta-btn:hover,
+.wishes-cta-btn:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 32px rgba(5, 11, 24, 0.55),
+    0 0 38px rgba(236, 200, 117, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  outline: none;
+}
+
+.wishes-cta-btn.is-ready {
+  animation: ctaReadyPulse 2.1s ease-in-out infinite;
+}
+
+@keyframes ctaReadyPulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 28px rgba(5, 11, 24, 0.5),
+      0 0 26px rgba(246, 212, 122, 0.44),
+      0 0 0 0 rgba(248, 224, 152, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  }
+  50% {
+    box-shadow:
+      0 12px 32px rgba(5, 11, 24, 0.54),
+      0 0 42px rgba(248, 218, 134, 0.72),
+      0 0 0 10px rgba(248, 224, 152, 0),
+      inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  }
+}
+
+.wishes-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 200, 117, 0.46);
+  background: linear-gradient(180deg, #1b2b4a 0%, #101a30 100%);
+  color: #f8e5ad;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(5, 11, 24, 0.42), inset 0 1px 0 rgba(255, 248, 224, 0.16);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.wishes-ghost-btn:hover,
+.wishes-ghost-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: #fff3cc;
+  background: linear-gradient(180deg, #253a64 0%, #152340 100%);
+  outline: none;
+}
+
+/* =========================================================
+   ACT B — REAL 3D WEBGL MIDNIGHT EXPRESS 2027 (12 Projected Windows)
+   ========================================================= */
+
+.wishes-act-express3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  padding: max(4px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
+  gap: 0;
+  pointer-events: none;
+}
+
+.exp3d-header {
+  position: relative;
+  z-index: 26;
+  margin-top: clamp(4px, 1.4vh, 18px);
+  pointer-events: auto;
+}
+
+/* Full-viewport transparent hit layer pinned pixel-for-pixel onto the 12 real 3D train windows */
+.exp3d-pins-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+}
+
+.exp3d-win-pin {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease, background 0.25s ease;
+  will-change: left, top, width, height;
+}
+
+.exp3d-win-pin:hover,
+.exp3d-win-pin:focus-visible {
+  outline: none;
+  border-color: rgba(255, 240, 190, 0.85);
+  background: rgba(255, 224, 146, 0.14);
+  box-shadow: 0 0 14px rgba(255, 214, 114, 0.58);
+}
+
+.exp3d-win-pin.is-lit {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.exp3d-win-pin.is-lit:hover,
+.exp3d-win-pin.is-lit:focus-visible {
+  border-color: rgba(255, 250, 224, 0.9);
+  box-shadow: 0 0 16px rgba(255, 212, 110, 0.65);
+}
+
+.exp3d-pin-num {
+  font-family: var(--font-crest);
+  font-size: clamp(0.68rem, 0.95vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  color: rgba(248, 228, 168, 0.94);
+  text-shadow: 0 1px 8px rgba(4, 9, 22, 0.95), 0 0 6px rgba(4, 9, 22, 0.85);
+  pointer-events: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.exp3d-win-pin.is-lit .exp3d-pin-num {
+  color: #3d2104;
+  text-shadow: 0 0 8px rgba(255, 248, 214, 0.96);
+}
+
+.exp3d-win-pin:hover .exp3d-pin-num {
+  transform: scale(1.12);
+}
+
+/* Crisp floating title pill above hovered window */
+.exp3d-pin-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(11, 19, 36, 0.9);
+  border: 1px solid rgba(238, 204, 122, 0.55);
+  color: #fff3cc;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 18px rgba(2, 6, 18, 0.58);
+}
+
+.exp3d-win-pin:hover .exp3d-pin-tooltip,
+.exp3d-win-pin:focus-visible .exp3d-pin-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.exp3d-bottom-dock {
+  position: relative;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  pointer-events: auto;
+}
+
+.exp3d-mobile-pan {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 200, 117, 0.42);
+  background: rgba(12, 21, 40, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.exp3d-pan-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(236, 224, 196, 0.76);
+  font-family: var(--font-crest);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.exp3d-pan-btn.is-active {
+  background: linear-gradient(135deg, #f6e2aa 0%, #dca94c 100%);
+  color: #131b2c;
+}
+
+.exp3d-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wishes-new-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wishes-counter-pill {
+  padding: 5.5px 15px;
+  border-radius: 999px;
+  border: 1.25px solid #efd07a;
+  background: linear-gradient(166deg, #121f3a 0%, #0b1326 55%, #070d1b 100%);
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff0be;
+  box-shadow: 0 6px 18px rgba(5, 11, 24, 0.45), inset 0 1px 0 rgba(255, 248, 224, 0.2);
+}
+
+/* =========================================================
+   ARCHED PULLMAN TRAIN WINDOW COLLECTOR'S MODAL (Peering through the glowing window!)
+   ========================================================= */
+
+.wish-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse 68% 62% at 50% 46%, rgba(12, 22, 42, 0.56) 0%, rgba(3, 6, 15, 0.86) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.wish-window-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(464px, 92vw);
+}
+
+.wish-modal-card {
+  position: relative;
+  width: 100%;
+  height: clamp(532px, 75vh, 578px);
+  max-height: 86dvh;
+  /* True Orient-Express Arched Pullman Window Silhouette */
+  border-radius: 232px 232px 14px 14px;
+  padding: 66px 36px 22px;
+  border: 2.5px solid #efd07a;
+  background:
+    /* Warm golden compartment lamp bloom radiating from the curved arch crown */
+    radial-gradient(ellipse 76% 42% at 50% 10%, rgba(252, 214, 122, 0.24) 0%, rgba(236, 178, 72, 0.08) 44%, transparent 72%),
+    /* Subtle curved glass reflection sheen across upper-left pane */
+    linear-gradient(128deg, rgba(255, 250, 232, 0.09) 0%, rgba(255, 250, 232, 0.02) 28%, transparent 46%),
+    radial-gradient(ellipse 72% 46% at 50% 100%, rgba(28, 54, 104, 0.36) 0%, transparent 74%),
+    linear-gradient(170deg, #162748 0%, #0d1830 50%, #070d1c 100%);
+  color: #fff6e2;
+  box-shadow:
+    0 0 0 4px #0b1428,
+    0 0 0 5.5px rgba(214, 170, 78, 0.58),
+    0 34px 86px rgba(1, 4, 14, 0.88),
+    0 0 68px rgba(246, 206, 114, 0.24),
+    inset 0 2px 16px rgba(255, 238, 190, 0.22),
+    inset 0 -18px 34px rgba(3, 6, 16, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* Sculpted Brushed-Brass Pullman Window Sill Ledge grounding the arch */
+.wish-window-sill {
+  position: relative;
+  z-index: 4;
+  width: calc(100% + 26px);
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 5px 5px 10px 10px;
+  border: 1px solid #fff4cf;
+  background: linear-gradient(
+    180deg,
+    #fff3ca 0%,
+    #e8bf60 44%,
+    #a9761c 86%,
+    #6b470c 100%
+  );
+  box-shadow:
+    0 12px 26px rgba(1, 4, 14, 0.78),
+    0 0 24px rgba(242, 198, 98, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.wish-modal-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.wish-modal-sheen::after {
+  content: "";
+  position: absolute;
+  top: -28%;
+  bottom: -28%;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 248, 224, 0.04) 26%,
+    rgba(255, 252, 238, 0.16) 50%,
+    rgba(255, 248, 224, 0.04) 72%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  animation: cardFoilSweep 6.4s cubic-bezier(0.36, 0, 0.22, 1) infinite;
+}
+
+.wish-window-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #efd07a;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wish-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  z-index: 8;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(239, 208, 122, 0.65);
+  background: linear-gradient(166deg, #162646 0%, #0a1326 100%);
+  color: #fff0be;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(2, 6, 18, 0.65);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wish-modal-close:hover,
+.wish-modal-close:focus-visible {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #f8e5ad 0%, #c6912e 100%);
+  border-color: #fff8df;
+  color: #0e1628;
+  outline: none;
+}
+
+.wish-modal-top {
+  position: relative;
+  z-index: 2;
+  width: min(260px, 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.wm-top-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(239, 208, 122, 0.68), transparent);
+}
+
+.wish-modal-badge {
+  font-family: var(--font-crest);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f6dc8d;
+  white-space: nowrap;
+}
+
+.wish-modal-center {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 4px 2px;
+}
+
+.wish-modal-crest {
+  position: relative;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 240, 190, 0.26) 0%, rgba(18, 32, 60, 0.94) 72%);
+  border: 1.4px solid #f6dc8d;
+  color: #fff0be;
+  box-shadow:
+    0 0 28px rgba(246, 208, 114, 0.34),
+    inset 0 0 0 3px rgba(10, 18, 36, 0.82),
+    inset 0 0 0 3.8px rgba(239, 208, 122, 0.38);
+}
+
+.wish-modal-crest svg {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 0 8px rgba(246, 212, 124, 0.52));
+}
+
+.wish-modal-title {
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.62rem, 3vw, 2.04rem);
+  font-weight: 600;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #fffdf6 0%, #fff0be 44%, #e6be62 84%, #be8c2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+}
+
+.wish-modal-title.is-placeholder {
+  opacity: 0.6;
+}
+
+.wish-modal-subtitle {
+  margin: -2px 0 0;
+  flex-shrink: 0;
+  font-family: "Lora", var(--font-display), serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: rgba(246, 224, 170, 0.8);
+}
+
+.wish-modal-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(180px, 54%);
+  flex-shrink: 0;
+  color: #efd07a;
+  opacity: 0.78;
+}
+
+.wish-modal-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(239, 208, 122, 0.75), transparent);
+}
+
+.wish-modal-rule i {
+  font-style: normal;
+  font-size: 0.54rem;
+}
+
+/* Borderless editorial story glowing cleanly inside the arched Pullman windowpane */
+.wish-modal-note-box {
+  width: 100%;
+  max-width: 356px;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 6px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 208, 122, 0.42) transparent;
+}
+
+.wish-modal-note {
+  margin: auto 0;
+  font-family: "Lora", var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(0.86rem, 1.15vw, 0.94rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: rgba(252, 245, 232, 0.94);
+  white-space: pre-line;
+}
+
+.wish-modal-note.is-placeholder {
+  color: rgba(252, 245, 232, 0.5);
+}
+
+.wish-modal-actions {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(239, 208, 122, 0.24);
+  flex-shrink: 0;
+}
+
+.wish-nav-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 208, 122, 0.42);
+  background: rgba(16, 28, 52, 0.76);
+  color: #f6dc8d;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.wish-nav-circle:hover,
+.wish-nav-circle:focus-visible {
+  transform: scale(1.07);
+  background: rgba(239, 208, 122, 0.18);
+  border-color: #fff3cc;
+  outline: none;
+}
+
+.wish-nav-circle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wish-seal-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #fff8df;
+  background: linear-gradient(135deg, #fff2c6 0%, #efd07a 46%, #c6912e 100%);
+  color: #0e1628;
+  font-family: var(--font-crest);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(2, 6, 18, 0.56),
+    0 0 26px rgba(239, 208, 122, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+}
+
+.wish-seal-star {
+  width: 13px;
+  height: 13px;
+  color: #0e1628;
+  flex-shrink: 0;
+}
+
+.wish-seal-btn:hover,
+.wish-seal-btn:focus-visible {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 30px rgba(2, 6, 18, 0.65),
+    0 0 34px rgba(245, 198, 100, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  outline: none;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-height: 760px) and (min-width: 681px) {
+  .scene-wishes {
+    padding-top: 14px;
+    padding-bottom: max(50px, 7vh);
+  }
+
+  .card-fan-stage {
+    height: 255px;
+  }
+
+  .fan-card {
+    --card-w: 140px;
+    --card-h: 210px;
+  }
+}
+
+@media (max-width: 680px) {
+  .scene-wishes {
+    justify-content: center;
+    padding: 54px 0 64px;
+  }
+
+  .fan-guide-card {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+
+  .fan-spotlight-card {
+    min-height: 410px;
+    padding: 22px 20px 20px;
+  }
+
+  .fs-seal-medallion {
+    width: 58px;
+    height: 58px;
+    font-size: 1.35rem;
+  }
+
+  .fs-note {
+    font-size: 1.12rem;
+  }
+
+  .fan-guide-prompt {
+    font-size: 0.58rem;
+  }
+
+  .fan-guide-keys {
+    font-size: 0.66rem;
+    gap: 4px 8px;
+  }
+
+  .fg-sep {
+    display: none;
+  }
+
+  .card-fan-stage {
+    height: 225px;
+  }
+
+  .fan-card {
+    --card-w: 126px;
+    --card-h: 190px;
+  }
+
+  .fc-title {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .exp3d-mobile-pan {
+    display: inline-flex;
+  }
+}

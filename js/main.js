@@ -1,0 +1,147 @@
+import { gsap } from "gsap";
+import { initSky } from "./sky.js";
+import { initAudio, startMusic } from "./audio.js";
+import { initParticleCountdown } from "./particle-countdown.js";
+import { initTicketScene } from "./ticket-scene.js";
+import { initHubScene } from "./hub-scene.js";
+import { initJourneyScene } from "./journey-scene.js";
+import { initWishesScene } from "./wishes-scene.js";
+import { initSongScene } from "./song-scene.js";
+import { initLetterScene } from "./letter-scene.js";
+import { initFinaleScene } from "./finale-scene.js";
+import { initMagicParticles } from "./magic-particles.js";
+import { initTrain3D } from "./train-3d.js";
+import { resetCoachGuides } from "./coach-guide.js";
+
+document.addEventListener("DOMContentLoaded", () => {
+  initSky();
+  initAudio();
+
+  const magicParticles = initMagicParticles("magic-particles-canvas");
+  const train3D = initTrain3D("express-3d-canvas");
+  const expressStage = document.getElementById("express-stage");
+
+  let hubController = null;
+  let journeyController = null;
+  let wishesController = null;
+  let songController = null;
+  let letterController = null;
+  let finaleController = null;
+  let countdownController = null;
+
+  function returnToHub(fromIndex, { markVisited = true } = {}) {
+    hubController?.enter({ fromIndex, markVisited, arrival: false });
+  }
+
+  function replayAll() {
+    hubController?.hide();
+    hubController?.reset();
+    journeyController?.hide();
+    journeyController?.reset?.();
+    resetCoachGuides();
+    wishesController?.hide();
+    wishesController?.reset();
+    songController?.hide();
+    songController?.reset();
+    letterController?.hide();
+    letterController?.reset();
+    finaleController?.hide();
+    train3D?.hide();
+    if (expressStage) {
+      expressStage.hidden = true;
+      gsap.set(expressStage, { opacity: 1 });
+    }
+    magicParticles?.stop();
+    countdownController?.replay();
+  }
+
+  songController = initSongScene({
+    magicParticles,
+    onReturnToHub: () => returnToHub(3, { markVisited: true }),
+  });
+
+  letterController = initLetterScene({
+    magicParticles,
+    onReturnToHub: () => returnToHub(4, { markVisited: true }),
+    onReplay: replayAll,
+  });
+
+  finaleController = initFinaleScene({
+    train3D,
+    magicParticles,
+    onReturnToHub: ({ showCoaches = true } = {}) => {
+      hubController?.enter({ fromIndex: -1, markVisited: false, arrival: false, showCoaches });
+    },
+    onReplay: replayAll,
+  });
+
+  wishesController = initWishesScene({
+    magicParticles,
+    train3D,
+    onReturnToHub: (fromCoachIdx, { markVisited = true } = {}) => {
+      returnToHub(fromCoachIdx, { markVisited });
+    },
+    onComplete: () => {
+      returnToHub(2, { markVisited: true });
+    },
+  });
+
+  journeyController = initJourneyScene({
+    magicParticles,
+    train3D,
+    onReturnToHub: ({ markVisited = false } = {}) => {
+      returnToHub(0, { markVisited });
+    },
+    onComplete: () => {
+      returnToHub(0, { markVisited: true });
+    },
+  });
+
+  hubController = initHubScene({
+    train3D,
+    magicParticles,
+    onLaunchFinale: () => {
+      finaleController?.enter();
+    },
+    onSelectCoach: (coachId) => {
+      if (coachId === "memories") {
+        journeyController?.enter({ startIndex: 0, directToCards: true });
+      } else if (coachId === "fulfilled") {
+        wishesController?.enter({ act: "past" });
+      } else if (coachId === "promises") {
+        wishesController?.enter({ act: "new" });
+      } else if (coachId === "song") {
+        songController?.enter();
+      } else if (coachId === "letter") {
+        letterController?.enter();
+      }
+    },
+  });
+
+  const ticketController = initTicketScene({
+    autoPlay: false,
+    onDeparting: ({ ticketRect } = {}) => {
+      // Dissolve the golden ticket into stardust that sweeps down to sculpt the 3D Midnight Express Hub!
+      magicParticles?.morphTicketToTrain(ticketRect);
+      hubController?.enter({ arrival: true });
+    },
+    onBoarded: () => {
+      hubController?.enter({ arrival: true });
+    },
+  });
+
+  countdownController = initParticleCountdown({
+    onStartCountdown: () => {
+      startMusic();
+    },
+    getTicketBounds: () => ticketController?.getBounds(),
+    onTicketMaterialize: () => {
+      ticketController?.revealFromParticles();
+    },
+    onEnterTicket: ({ forged } = {}) => {
+      if (!forged) {
+        ticketController?.play();
+      }
+    },
+  });
+});
