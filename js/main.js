@@ -63,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
   letterController = initLetterScene({
     magicParticles,
     onReturnToHub: () => returnToHub(4, { markVisited: true }),
-    onReplay: replayAll,
   });
 
   finaleController = initFinaleScene({

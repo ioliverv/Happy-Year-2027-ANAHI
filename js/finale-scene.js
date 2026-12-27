@@ -22,7 +22,6 @@ export function initFinaleScene({ train3D, magicParticles, onReturnToHub, onRepl
   const celebrateBtn = document.getElementById("finale-celebrate-btn");
   const replayBtn = document.getElementById("finale-replay-cards-btn");
   const hubBtn = document.getElementById("finale-hub-btn");
-  const restartBtn = document.getElementById("finale-restart-btn");
   const headerEl = sceneEl?.querySelector(".finale-header");
   const controlsEl = sceneEl?.querySelector(".finale-controls");
 
@@ -366,9 +365,6 @@ export function initFinaleScene({ train3D, magicParticles, onReturnToHub, onRepl
   });
   hubBtn?.addEventListener("click", () => {
     exitSmoothly(() => onReturnToHub?.({ showCoaches: true }));
-  });
-  restartBtn?.addEventListener("click", () => {
-    triggerFinaleTrainRushToStart();
   });
 
   return { enter, hide };

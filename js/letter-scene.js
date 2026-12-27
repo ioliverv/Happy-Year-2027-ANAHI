@@ -18,7 +18,7 @@ import { showCoachGuide, hideCoachGuide, isCoachGuideOpen } from "./coach-guide.
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function initLetterScene({ onReturnToHub, onReplay, magicParticles } = {}) {
+export function initLetterScene({ onReturnToHub, magicParticles } = {}) {
   const sceneEl = document.getElementById("scene-letter");
   const canvas = document.getElementById("letter-cabin-canvas");
   const kickerEl = document.getElementById("letter-kicker");
@@ -38,7 +38,6 @@ export function initLetterScene({ onReturnToHub, onReplay, magicParticles } = {}
   const cabinBottomBar = document.getElementById("cabin-hud-bottom");
   const celebrateBtn = document.getElementById("letter-celebrate-btn");
   const returnBtn = document.getElementById("letter-return-btn");
-  const replayBtn = document.getElementById("replay-ticket-btn");
 
   if (!sceneEl || !canvas) return null;
 
@@ -1466,10 +1465,6 @@ export function initLetterScene({ onReturnToHub, onReplay, magicParticles } = {}
 
   celebrateBtn?.addEventListener("click", fireCelebrationSalvo);
   returnBtn?.addEventListener("click", leaveToHub);
-  replayBtn?.addEventListener("click", () => {
-    hide();
-    onReplay?.();
-  });
 
   return { enter, hide, reset };
 }
