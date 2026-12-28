@@ -185,21 +185,21 @@ export const CONTENT = {
     letter: {
       badge: "Vagón 05 · Tu carta 2027",
       greeting: "Hola, preciosa. ❤️",
-      body: "Llegaste al vagón principal de nuestro tren: la cabina desde donde arrancamos juntos hacia nuestro 2027.\n\nY ¿qué crees? Aquí guardé algo muy especial que escribí pensando únicamente en ti: la primera carta de nuestro nuevo año. Puse en ella todo lo que quiero agradecerte de nuestro 2026 y lo mucho que me emociona todo lo que viene a tu lado. Tómate tu tiempo para leerla sin prisas.",
+      body: "Llegaste al vagón principal de nuestro tren: la cabina desde donde arrancamos juntos hacia nuestro 2027.\n\nY ¿qué crees? Aquí guardé una tarjeta muy especial que preparé pensando únicamente en ti, con la primera carta de nuestro nuevo año. Puse en ella todo lo que quiero agradecerte de nuestro 2026 y lo mucho que me emociona todo lo que viene a tu lado. Tómate tu tiempo para leerla sin prisas.",
       hintsTitle: "Guía del vagón",
       hints: [
         {
           icon: "letter",
-          title: "El sobre sellado",
-          text: "Frente a ti verás un sobre sellado con nuestro lacre. Tócalo para acercarte, abrirlo y leer tu carta completa.",
+          title: "Tu tarjeta de 2027",
+          text: "Frente a ti verás una tarjeta especial. Tócala para abrirla, descubrir su escenario y presiona «Leer carta» para leerla completa.",
         },
         {
           icon: "spark",
           title: "Desde la cabina",
-          text: "Al terminar puedes guardar la carta en su sobre, iluminar el cielo con fuegos artificiales o regresar a los vagones.",
+          text: "Mientras esté abierta puedes arrastrar para verla de lado, celebrar con confeti y fuegos artificiales, o cerrarla cuando quieras.",
         },
       ],
-      cta: "Entrar a la cabina",
+      cta: "Ver tarjeta",
     },
   },
 
@@ -744,7 +744,7 @@ export const CONTENT = {
     envelopePostmark: "A & O · 01 ENE 2027",
     envelopePrompt: "Toca el sello de lacre para abrir tu carta",
     salutation: "Gracias por mi 2026, bonita.",
-    dateLabel: "01 de enero · Bienvenido 2027",
+    dateLabel: "2027",
     paragraphs: [
       "¡Feliz Año Nuevo, Anahí!",
       "Si estás leyendo esta carta, probablemente ya recorriste buena parte de este pequeño viaje que preparé para ti.",
@@ -901,7 +901,7 @@ export const CONTENT = {
       "No sabes las ganas que tengo de comenzar a escribir nuestro 2027 contigo.",
       "Te quiero muchísimo.",
     ],
-    closing: "Con todo mi cariño,",
+    closing: "",
     signature: "Oliver",
     ps: "",
   },

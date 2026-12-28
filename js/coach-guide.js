@@ -200,6 +200,8 @@ export function showCoachGuide(coachId, { force = false, delay = 0.24, onClose }
   }
 
   backdrop.hidden = false;
+  const contentScrollEl = card.querySelector(".cg-content");
+  if (contentScrollEl) contentScrollEl.scrollTop = 0;
 
   if (prefersReducedMotion) {
     gsap.set([backdrop, card], { opacity: 1, y: 0, scale: 1 });

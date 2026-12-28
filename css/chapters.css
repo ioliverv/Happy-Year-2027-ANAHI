@@ -572,6 +572,7 @@
   height: 100dvh;
   z-index: 0;
   pointer-events: none;
+  touch-action: none;
   display: block;
 }
 
@@ -605,7 +606,8 @@
   align-items: center;
   gap: 4px;
   text-align: center;
-  pointer-events: auto;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
 .cabin-subtitle {
@@ -613,6 +615,8 @@
   margin: 0 auto;
   max-width: 52ch;
   padding: 0 12px 10px;
+  overflow: hidden;
+  transition: opacity 0.35s ease, max-height 0.4s ease, padding 0.35s ease;
   font-family: var(--font-display);
   font-style: italic;
   font-size: clamp(1.06rem, 1.65vw, 1.26rem);
@@ -641,6 +645,26 @@
   pointer-events: auto;
 }
 
+.card3d-drag-hint {
+  margin: auto 0 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 218, 142, 0.34);
+  background: rgba(10, 18, 38, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #faecc4;
+  font-family: var(--font-crest);
+  font-size: clamp(0.56rem, 0.95vw, 0.66rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(3, 6, 18, 0.44);
+  animation: cabinEnvFloat 3s ease-in-out infinite;
+}
+
 /* Interactive hotspot pinned pixel-accurately over the upright 3D Envelope mounted on the boiler arch */
 .cabin-envelope-hotspot {
   position: fixed;
@@ -665,7 +689,7 @@
 }
 
 .cabin-env-pill {
-  margin-bottom: -44px;
+  margin-bottom: -86px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1107,13 +1131,24 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: none;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(186, 138, 46, 0.36) transparent;
 }
 
 .letter-scroll-inner::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+  width: 4px;
+}
+
+.letter-scroll-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter-scroll-inner::-webkit-scrollbar-thumb {
+  background: rgba(186, 138, 46, 0.36);
+  border-radius: 999px;
 }
 
 .letter-salutation {
@@ -1252,6 +1287,48 @@
   gap: 14px;
 }
 
+.letter-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 138, 46, 0.56);
+  background: linear-gradient(135deg, #fffdf7 0%, #f8ebd0 100%);
+  box-shadow:
+    0 4px 12px rgba(124, 84, 18, 0.12),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 2.8px rgba(146, 27, 48, 0.16);
+  font-family: var(--font-crest);
+  color: #5e3b08;
+  flex-shrink: 0;
+}
+
+.ltb-star {
+  font-size: 0.58rem;
+  color: #c69028;
+}
+
+.ltb-names {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2c1b06;
+}
+
+.ltb-sep {
+  color: rgba(154, 108, 28, 0.6);
+  font-size: 0.72rem;
+}
+
+.ltb-year {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8c1a2e;
+}
+
 .letter-seal-wrap {
   display: flex;
   align-items: center;
@@ -1317,11 +1394,125 @@
 }
 
 .letter-signature {
-  font-family: var(--font-display);
-  font-size: 1.78rem;
+  display: inline-block;
+  font-family: "Great Vibes", var(--font-display), cursive;
+  font-size: clamp(2.15rem, 3.2vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.25;
+  padding: 0.04em 0.28em;
+  margin: -0.08em -0.18em;
+  color: #921b30;
+}
+
+/* Heirloom Crown Emblem, Fold Creases, Gold-Foil Header & Crimson Wax Seal (inspired by Feliz Navidad 2026) */
+.letter-crown-emblem {
+  position: relative;
+  z-index: 6;
+  margin-bottom: -24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(4, 9, 22, 0.56));
+}
+
+.lce-wing {
+  width: 66px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #8e182e 42%, #b8253f 100%);
+  border-top: 1px solid rgba(255, 228, 158, 0.72);
+  border-bottom: 1px solid rgba(255, 228, 158, 0.42);
+}
+
+.lce-wing-r {
+  background: linear-gradient(270deg, transparent 0%, #8e182e 42%, #b8253f 100%);
+}
+
+.lce-medallion {
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.6px solid #fff3cf;
+  background: radial-gradient(circle at 32% 28%, #f7d982 0%, #c8912c 58%, #7d530e 100%);
+  color: #fffdf4;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 3px #0e1934,
+    0 0 0 4.5px rgba(242, 208, 122, 0.85),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.lce-medallion svg {
+  width: 18px;
+  height: 18px;
+}
+
+.letter-parchment-card.letter-edition-heirloom {
+  border: 2px solid #e7c06a;
+  box-shadow:
+    0 0 0 5px #0c1730,
+    0 0 0 6.5px rgba(239, 208, 122, 0.76),
+    0 32px 76px rgba(2, 6, 18, 0.78),
+    0 0 64px rgba(248, 218, 134, 0.28),
+    inset 0 1px 0 #ffffff;
+}
+
+.letter-fold-crease {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(90deg, transparent 0%, rgba(128, 92, 34, 0.14) 14%, rgba(128, 92, 34, 0.16) 86%, transparent 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.letter-fold-crease-1 { top: 34%; }
+.letter-fold-crease-2 { top: 68%; }
+
+.letter-editorial-top.letter-foil-header {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  padding: 6px 28px 10px;
+}
+
+.letter-foil-eyebrow {
+  font-family: var(--font-crest);
+  font-size: clamp(0.64rem, 1.05vw, 0.74rem);
   font-weight: 700;
-  line-height: 1;
-  color: #2b1a06;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #b8841e 0%, #8c5a0c 55%, #c79430 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.letter-salutation-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.letter-wax-mini.letter-wax-crimson {
+  background: radial-gradient(circle at 32% 26%, #d83b4a 0%, #961829 52%, #580a16 100%);
+  border: 2px solid #f7dc96;
+  color: #fff6dc;
+  box-shadow:
+    0 0 0 1px rgba(154, 108, 28, 0.5),
+    0 8px 18px rgba(108, 18, 32, 0.34),
+    inset 0 0 0 3px rgba(255, 224, 152, 0.36),
+    inset 0 -3px 6px rgba(48, 4, 12, 0.36);
 }
 
 .letter-ps {
@@ -1443,5 +1634,15 @@
   .letter-airmail-stamp,
   .letter-seal-caption {
     display: none;
+  }
+
+  .cabin-hud-bottom {
+    gap: 7px;
+  }
+
+  .cabin-hud-bottom .wishes-cta-btn,
+  .cabin-hud-bottom .wishes-ghost-btn {
+    padding: 9px 14px;
+    font-size: 0.76rem;
   }
 }

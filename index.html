@@ -958,31 +958,45 @@
           </p>
         </header>
 
-        <!-- Pixel-locked interactive hotspot pinned directly over the real 3D Envelope resting on the cab desk! -->
+        <!-- Pixel-locked interactive hotspot pinned directly over the real 3D Pop-Up Card resting in the cab! -->
         <button
           type="button"
           id="cabin-envelope-hotspot"
           class="cabin-envelope-hotspot"
-          aria-label="Acercar y abrir el sobre de tu carta 2027"
+          aria-label="Abrir tu tarjeta de Año Nuevo 2027"
         >
           <span class="cabin-env-pill">
             <span class="cabin-env-dot" aria-hidden="true">✦</span>
-            <span>Toca el sobre para abrir tu carta</span>
+            <span>Toca la tarjeta para abrirla</span>
           </span>
         </button>
 
-        <!-- HEIRLOOM 3D FOLIO LETTER: Alabaster Cotton Pearl & Satin Champagne Gold -->
+        <!-- HEIRLOOM COTTON STATIONERY LETTER (Inspired by Feliz Navidad 2026) -->
         <div class="letter-parchment-stage" id="letter-parchment-stage" hidden>
           <div class="letter-backdrop-scrim" id="letter-backdrop-scrim" aria-hidden="true"></div>
 
           <div class="letter-folio-wrap" id="letter-folio-wrap">
-            <article class="letter-parchment-card letter-edition-modern" id="letter-parchment-card">
+            <!-- Delicate Crown Medallion sitting atop the heirloom stationery card -->
+            <div class="letter-crown-emblem" aria-hidden="true">
+              <span class="lce-wing lce-wing-l"></span>
+              <div class="lce-medallion">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M14 2.5L16.4 10.6L24.5 13L16.4 15.4L14 23.5L11.6 15.4L3.5 13L11.6 10.6L14 2.5Z" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="lce-wing lce-wing-r"></span>
+            </div>
+
+            <article class="letter-parchment-card letter-edition-modern letter-edition-heirloom" id="letter-parchment-card">
               <!-- Live thin golden reading progress hairline along top edge -->
               <div class="letter-read-progress-track" aria-hidden="true">
                 <div class="letter-read-progress-fill" id="letter-read-progress"></div>
               </div>
               <!-- Subtle automatic brushed-gold sheen drifting diagonally across the luminous ivory sheet -->
               <div class="letter-gold-sheen" aria-hidden="true"></div>
+              <!-- Physical Letter-Fold Crease Lines -->
+              <div class="letter-fold-crease letter-fold-crease-1" aria-hidden="true"></div>
+              <div class="letter-fold-crease letter-fold-crease-2" aria-hidden="true"></div>
 
               <!-- Ultra-subtle engraved A & O crest watermark -->
               <svg class="letter-watermark-svg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
@@ -994,52 +1008,49 @@
                   font-family="Cinzel, serif" font-size="72" font-weight="600" letter-spacing="10">A&amp;O</text>
               </svg>
 
-              <!-- Pure, Luminous Archival Cotton Paper Canvas with Engraved Double Frame -->
+              <!-- Pure, Luminous Archival Cotton Paper Canvas with Engraved Double Gold & Burgundy Frame -->
               <div class="letter-paper-main">
                 <!-- Fine Engraved Art-Deco Inner Border & Gold Corner Flourishes -->
                 <div class="letter-paper-frame" aria-hidden="true">
-                  <svg class="lp-corner lp-tl" viewBox="0 0 22 22" fill="none"><path d="M1 21V6C1 3.2 3.2 1 6 1H21" stroke="currentColor" stroke-width="1.25"/><circle cx="5.5" cy="5.5" r="1.35" fill="currentColor"/></svg>
-                  <svg class="lp-corner lp-tr" viewBox="0 0 22 22" fill="none"><path d="M21 21V6C21 3.2 18.8 1 16 1H1" stroke="currentColor" stroke-width="1.25"/><circle cx="16.5" cy="5.5" r="1.35" fill="currentColor"/></svg>
-                  <svg class="lp-corner lp-bl" viewBox="0 0 22 22" fill="none"><path d="M1 1V16C1 18.8 3.2 21 6 21H21" stroke="currentColor" stroke-width="1.25"/><circle cx="5.5" cy="16.5" r="1.35" fill="currentColor"/></svg>
-                  <svg class="lp-corner lp-br" viewBox="0 0 22 22" fill="none"><path d="M21 1V16C21 18.8 18.8 21 16 21H1" stroke="currentColor" stroke-width="1.25"/><circle cx="16.5" cy="16.5" r="1.35" fill="currentColor"/></svg>
+                  <svg class="lp-corner lp-tl" viewBox="0 0 28 28" fill="none"><path d="M1 27V7C1 3.7 3.7 1 7 1H27" stroke="currentColor" stroke-width="1.35"/><path d="M5 17V8C5 6.3 6.3 5 8 5H17" stroke="#8f2438" stroke-width="0.75" opacity="0.55"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>
+                  <svg class="lp-corner lp-tr" viewBox="0 0 28 28" fill="none"><path d="M27 27V7C27 3.7 24.3 1 21 1H1" stroke="currentColor" stroke-width="1.35"/><path d="M23 17V8C23 6.3 21.7 5 20 5H11" stroke="#8f2438" stroke-width="0.75" opacity="0.55"/><circle cx="21" cy="7" r="1.6" fill="currentColor"/></svg>
+                  <svg class="lp-corner lp-bl" viewBox="0 0 28 28" fill="none"><path d="M1 1V21C1 24.3 3.7 27 7 27H27" stroke="currentColor" stroke-width="1.35"/><path d="M5 11V20C5 21.7 6.3 23 8 23H17" stroke="#8f2438" stroke-width="0.75" opacity="0.55"/><circle cx="7" cy="21" r="1.6" fill="currentColor"/></svg>
+                  <svg class="lp-corner lp-br" viewBox="0 0 28 28" fill="none"><path d="M27 1V21C27 24.3 24.3 27 21 27H1" stroke="currentColor" stroke-width="1.35"/><path d="M23 11V20C23 21.7 21.7 23 20 23H11" stroke="#8f2438" stroke-width="0.75" opacity="0.55"/><circle cx="21" cy="21" r="1.6" fill="currentColor"/></svg>
                 </div>
 
-                <button type="button" id="letter-close-btn" class="letter-close-btn" aria-label="Guardar carta en el sobre">
+                <button type="button" id="letter-close-btn" class="letter-close-btn" aria-label="Volver a la tarjeta">
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
                   </svg>
                 </button>
 
-                <header class="letter-editorial-top">
-                  <div class="letter-top-crest" aria-hidden="true">A&amp;O</div>
-                  <div class="letter-editorial-meta">
-                    <span class="letter-editorial-label">✦ Anahí &amp; Oliver</span>
-                    <span class="letter-editorial-sep" aria-hidden="true"></span>
-                    <span class="letter-editorial-date" id="letter-date-label">01 de enero · Bienvenido 2027</span>
-                  </div>
+                <header class="letter-editorial-top letter-foil-header">
+                  <span class="letter-foil-eyebrow">✦  Feliz Año Nuevo  ✦</span>
+                  <span class="letter-editorial-date" id="letter-date-label">2027</span>
                 </header>
 
                 <div class="letter-scroll-inner">
-                  <h2 class="letter-salutation" id="letter-salutation">Mi querida Anahí,</h2>
-
-                  <div class="letter-flourish-rule" aria-hidden="true">
-                    <span></span>
-                    <i>◆</i>
-                    <span></span>
+                  <div class="letter-salutation-wrap">
+                    <h2 class="letter-salutation" id="letter-salutation">Gracias por mi 2026, bonita.</h2>
+                    <div class="letter-flourish-rule" aria-hidden="true">
+                      <span></span>
+                      <i>✦</i>
+                      <span></span>
+                    </div>
                   </div>
 
                   <div class="letter-body" id="letter-body"></div>
 
                   <footer class="letter-signoff-row">
-                    <div class="letter-seal-wrap" aria-hidden="true">
-                      <div class="letter-wax-mini">
-                        <span>A&amp;O</span>
-                        <small>✦ 2027 ✦</small>
-                      </div>
-                      <span class="letter-seal-caption">Feliz 2027</span>
+                    <div class="letter-tag-badge" aria-hidden="true">
+                      <span class="ltb-star">✦</span>
+                      <span class="ltb-names">Anahí &amp; Oliver</span>
+                      <span class="ltb-sep">·</span>
+                      <span class="ltb-year">2027</span>
+                      <span class="ltb-star">✦</span>
                     </div>
                     <div class="letter-signoff">
-                      <span class="letter-closing" id="letter-closing">Con todo mi amor,</span>
+                      <span class="letter-closing" id="letter-closing" hidden></span>
                       <span class="letter-signature" id="letter-signature">Oliver</span>
                     </div>
                   </footer>
@@ -1052,14 +1063,27 @@
             <!-- Floating Modern Action Outside the Stationery Sheet -->
             <div class="letter-floating-actions">
               <button type="button" id="letter-fold-btn" class="letter-float-gold">
-                <span>Guardar en el sobre</span>
+                <span>Volver a la tarjeta</span>
                 <span aria-hidden="true">✦</span>
               </button>
             </div>
           </div>
         </div>
 
+        <p id="card3d-drag-hint" class="card3d-drag-hint" hidden>
+          ✦ Arrastra para girar 360° · Rueda para acercar ✦
+        </p>
+
         <div class="chapter-footer-bar cabin-hud-bottom" id="cabin-hud-bottom">
+          <button type="button" id="letter-read-card-btn" class="wishes-cta-btn" hidden>
+            <span>Leer carta</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+
+          <button type="button" id="letter-close-card-btn" class="wishes-ghost-btn" hidden>
+            Cerrar
+          </button>
+
           <button type="button" id="letter-celebrate-btn" class="wishes-ghost-btn">
             Celebrar 2027 ✦
           </button>
