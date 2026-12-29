@@ -2692,40 +2692,32 @@
   font-weight: 700;
 }
 
-.cg-actions-row {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
 .cg-ext-link {
+  margin: 2px 0 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 9px 20px;
+  padding: 6px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(239, 208, 122, 0.56);
-  background: rgba(16, 28, 54, 0.78);
+  border: 1px solid rgba(239, 208, 122, 0.52);
+  background: rgba(16, 28, 54, 0.72);
   color: #fff3cf;
   font-family: var(--font-crest);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   box-shadow:
-    0 8px 22px rgba(2, 6, 18, 0.52),
-    inset 0 1px 0 rgba(255, 246, 218, 0.24);
+    0 6px 18px rgba(2, 6, 18, 0.44),
+    inset 0 1px 0 rgba(255, 246, 218, 0.22);
   transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
 }
 
-.cg-ext-link svg {
-  width: 13px;
-  height: 13px;
+.cg-ext-link > span:first-child,
+.cg-ext-link > span:last-child {
+  font-size: 0.56rem;
   color: #efd07a;
 }
 
@@ -2735,14 +2727,14 @@
   border-color: #fff3cc;
   background: rgba(24, 42, 78, 0.92);
   box-shadow:
-    0 12px 26px rgba(2, 6, 18, 0.62),
-    0 0 22px rgba(239, 208, 122, 0.26);
+    0 10px 22px rgba(2, 6, 18, 0.56),
+    0 0 18px rgba(239, 208, 122, 0.26);
   outline: none;
 }
 
 /* Satin Brushed-Gold Collector's CTA Button */
 .cg-cta-btn {
-  margin-top: 0;
+  margin-top: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

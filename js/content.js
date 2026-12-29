@@ -112,7 +112,7 @@ export const CONTENT = {
       greeting: "¿Recuerdas estas doce cartas? ❤️",
       body: "Hace un año, cuando apenas comenzábamos a conocernos, escribí doce deseos un poco al azar imaginando planes que podrían gustarte y momentos que quería vivir contigo.\n\nEn este vagón guardé esas doce cartas para recordar juntos cuáles sí cumplimos, cuáles se vivieron a nuestra manera y cuáles siguen pendientes para seguir compartiendo aventuras.\n\nAquí también te dejé el detalle de hace un año donde nacieron estos mismos deseos, para que recuerdes cómo empecé el 2026 con la ilusión de estar a tu lado en cada momento.",
       externalLink: {
-        label: "Volver a ver Feliz 2026",
+        label: "Feliz 2026",
         url: "https://ioliverv.github.io/Feliz-2026-ANAHI/",
       },
       hintsTitle: "Guía del vagón",
