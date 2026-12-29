@@ -37,6 +37,8 @@ function getEls() {
     bulletsList: document.getElementById("cg-bullets-list"),
     highlightNote: document.getElementById("cg-highlight-note"),
     highlightText: document.getElementById("cg-hl-text"),
+    extLink: document.getElementById("cg-ext-link"),
+    extLinkLabel: document.getElementById("cg-ext-link-label"),
     ctaBtn: document.getElementById("cg-cta-btn"),
     ctaLabel: document.getElementById("cg-cta-label"),
   };
@@ -110,6 +112,8 @@ export function showCoachGuide(coachId, { force = false, delay = 0.24, onClose }
     bulletsList,
     highlightNote,
     highlightText,
+    extLink,
+    extLinkLabel,
     ctaLabel,
   } = getEls();
   if (!cfg || !backdrop || !card) {
@@ -138,18 +142,24 @@ export function showCoachGuide(coachId, { force = false, delay = 0.24, onClose }
   }
   if (body) {
     body.innerHTML = "";
+    const formatInlineBold = (str) =>
+      str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="cg-inline-em">$1</strong>');
     const paragraphs = String(cfg.body || "")
       .split(/\n{2,}/)
       .map((s) => s.trim())
       .filter(Boolean);
     if (paragraphs.length <= 1) {
-      body.textContent = paragraphs[0] || "";
+      body.innerHTML = formatInlineBold(paragraphs[0] || "");
     } else {
       paragraphs.forEach((txt) => {
         const p = document.createElement("p");
-        const isBoldLine = txt.startsWith("**") && txt.endsWith("**") && txt.length > 4;
+        const isBoldLine = txt.startsWith("**") && txt.endsWith("**") && txt.length > 4 && !txt.slice(2, -2).includes("**");
         p.className = isBoldLine ? "cg-body-p cg-body-em" : "cg-body-p";
-        p.textContent = isBoldLine ? txt.slice(2, -2) : txt;
+        p.innerHTML = isBoldLine ? formatInlineBold(txt.slice(2, -2)) : formatInlineBold(txt);
         body.appendChild(p);
       });
     }
@@ -197,6 +207,15 @@ export function showCoachGuide(coachId, { force = false, delay = 0.24, onClose }
     const hasHighlight = Boolean(cfg.highlightNote && cfg.highlightNote.trim());
     highlightNote.hidden = !hasHighlight;
     highlightText.textContent = hasHighlight ? cfg.highlightNote : "";
+  }
+
+  if (extLink && extLinkLabel) {
+    const hasExt = Boolean(cfg.externalLink && cfg.externalLink.url);
+    extLink.hidden = !hasExt;
+    if (hasExt) {
+      extLink.href = cfg.externalLink.url;
+      extLinkLabel.textContent = cfg.externalLink.label || "Ver recuerdo";
+    }
   }
 
   backdrop.hidden = false;

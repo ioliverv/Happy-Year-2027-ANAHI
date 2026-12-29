@@ -6,12 +6,12 @@
 export const CONTENT = {
   audio: {
     // "youtube" usa el enlace de YouTube al instante;
-    // si luego agregas tu MP3 en assets/audio/bg-music.mp3, cambia a "local".
+    // "local" reproduce el MP3 guardado en assets/audio/.
     source: "local",
-    title: "Snowman (Violin Cover)",
-    artist: "Petar Mark · Sia",
-    youtubeVideoId: "XbTQ3J1zhFY",
-    localSrc: "./assets/audio/bg-music.mp3",
+    title: "Conversations in the Dark (Instrumental)",
+    artist: "John Legend",
+    youtubeVideoId: "on95fq4RivQ",
+    localSrc: "./assets/audio/conversations-in-the-dark-instrumental.mp3",
     targetVolume: 0.55,
   },
   countdown: {
@@ -110,7 +110,11 @@ export const CONTENT = {
     fulfilled: {
       badge: "Vagón 02 · Deseos de 2026",
       greeting: "¿Recuerdas estas doce cartas? ❤️",
-      body: "Hace un año, cuando apenas comenzábamos a conocernos, escribí doce deseos un poco al azar imaginando planes que podrían gustarte y momentos que quería vivir contigo.\n\nEn este vagón guardé esas doce cartas para recordar juntos cuáles sí cumplimos, cuáles se vivieron a nuestra manera y cuáles siguen pendientes para seguir compartiendo aventuras.",
+      body: "Hace un año, cuando apenas comenzábamos a conocernos, escribí doce deseos un poco al azar imaginando planes que podrían gustarte y momentos que quería vivir contigo.\n\nEn este vagón guardé esas doce cartas para recordar juntos cuáles sí cumplimos, cuáles se vivieron a nuestra manera y cuáles siguen pendientes para seguir compartiendo aventuras.\n\nAquí también te dejé el detalle de hace un año donde nacieron estos mismos deseos, para que recuerdes cómo empecé el 2026 con la ilusión de estar a tu lado en cada momento.",
+      externalLink: {
+        label: "Volver a ver Feliz 2026",
+        url: "https://ioliverv.github.io/Feliz-2026-ANAHI/",
+      },
       hintsTitle: "Guía del vagón",
       hints: [
         {
@@ -179,7 +183,7 @@ export const CONTENT = {
     songDone: {
       badge: "Vagón 04 · Todo de mí para ti",
       greeting: "Todo de mí ama todo de ti ❤️",
-      body: "Elegí esta canción para ti porque dice exactamente lo que siento cada vez que pienso en nosotros.\n\nAmo absolutamente cada parte de ti. Amo lo hermosa que eres por fuera, tu sonrisa, tus ojitos y esa forma en la que iluminas cualquier lugar. Pero amo todavía más todo lo que llevas dentro: tu mente tan brillante, tu manera de pensar, tu corazón tan noble y cada pequeño detalle que te hace única.\n\nMe enamoré de ti completa, con tus virtudes y tus perfectas imperfecciones. No cambiaría absolutamente nada de quien eres.\n\n**Porque todo de mí te quiere a ti, hoy y siempre.**\n\nTe quiero muchísimo, Anahí.",
+      body: "Elegí esta canción para ti porque dice exactamente lo que siento cada vez que pienso en nosotros.\n\nAmo absolutamente cada parte de ti. Amo lo hermosa que eres por fuera, tu sonrisa, tus ojitos y esa forma en la que iluminas cualquier lugar. Pero amo todavía más todo lo que llevas dentro: tu mente tan brillante, tu manera de pensar, tu corazón tan noble y cada pequeño detalle que te hace única.\n\nMe enamoré de ti completa, con tus virtudes y tus perfectas imperfecciones. No cambiaría absolutamente nada de quien eres.\n\nPor cierto, no sé si lo notaste, pero la melodía instrumental que ha sonado de fondo durante todo este recorrido es **Conversations in the Dark**, la misma canción que te dediqué hace un año. Quise que nos acompañara en cada vagón para recordarte todo lo bonito que ha cambiado nuestra historia desde entonces, hasta llegar a este momento contigo.\n\n**Porque todo de mí te quiere a ti, hoy y siempre.**\n\nTe quiero muchísimo, Anahí.",
       cta: "Guardar este momento",
     },
     letter: {

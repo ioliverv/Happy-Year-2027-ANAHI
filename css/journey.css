@@ -2687,9 +2687,62 @@
   color: #fff3cc;
 }
 
+.cg-inline-em {
+  color: #fff2c4;
+  font-weight: 700;
+}
+
+.cg-actions-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cg-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 208, 122, 0.56);
+  background: rgba(16, 28, 54, 0.78);
+  color: #fff3cf;
+  font-family: var(--font-crest);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow:
+    0 8px 22px rgba(2, 6, 18, 0.52),
+    inset 0 1px 0 rgba(255, 246, 218, 0.24);
+  transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.cg-ext-link svg {
+  width: 13px;
+  height: 13px;
+  color: #efd07a;
+}
+
+.cg-ext-link:hover,
+.cg-ext-link:focus-visible {
+  transform: translateY(-1px);
+  border-color: #fff3cc;
+  background: rgba(24, 42, 78, 0.92);
+  box-shadow:
+    0 12px 26px rgba(2, 6, 18, 0.62),
+    0 0 22px rgba(239, 208, 122, 0.26);
+  outline: none;
+}
+
 /* Satin Brushed-Gold Collector's CTA Button */
 .cg-cta-btn {
-  margin-top: 8px;
+  margin-top: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
