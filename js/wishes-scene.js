@@ -58,10 +58,10 @@ function getWishIcon(w) {
 const NEW_WISH_ICONS = {
   // 01 Montar a caballo — Elegant horseshoe & star
   "01": `<svg class="wish-emblem-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M8 7.5V15C8 19.2 10.7 22.2 14 22.2C17.3 22.2 20 19.2 20 15V7.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><path d="M6.2 7.5H9.8M18.2 7.5H21.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 5.2L14.9 7.8L17.5 8.7L14.9 9.6L14 12.2L13.1 9.6L10.5 8.7L13.1 7.8L14 5.2Z" fill="currentColor"/></svg>`,
-  // 02 Primer viaje — Airplane
-  "02": WISH_ICONS["02"],
-  // 03 Go-karts — Crossed racing flags
-  "03": WISH_ICONS["10"],
+  // 02 Más juguetes juntos — Minimalist LEGO brick & sparkle
+  "02": `<svg class="wish-emblem-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="4.5" y="12" width="19" height="10" rx="2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 12V9.5C8 8.7 8.7 8 9.5 8H11.5C12.3 8 13 8.7 13 9.5V12M15 12V9.5C15 8.7 15.7 8 16.5 8H18.5C19.3 8 20 8.7 20 9.5V12" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M14 3.2L14.7 5.2L16.7 5.9L14.7 6.6L14 8.6L13.3 6.6L11.3 5.9L13.3 5.2L14 3.2Z" fill="currentColor"/></svg>`,
+  // 03 Tatuarnos juntos — Fine-line ink nib & tiny heart
+  "03": `<svg class="wish-emblem-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M18.8 5.2L22.8 9.2L12.6 19.4L7 21L8.6 15.4L18.8 5.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 8L20 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M19.2 19.2C18.5 18.2 17 18.4 16.8 19.6C16.6 20.8 18.4 22.1 19.2 22.8C20 22.1 21.8 20.8 21.6 19.6C21.4 18.4 19.9 18.2 19.2 19.2Z" fill="currentColor"/></svg>`,
   // 04 Más películas — Cinema clapperboard
   "04": WISH_ICONS["03"],
   // 05 Más citas solo nosotros dos — Intertwined twin hearts
