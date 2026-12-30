@@ -460,6 +460,8 @@
     max-height: 100%;
     display: flex !important;
     flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
@@ -788,6 +790,19 @@
   }
 
   /* Hub 3D Train Controls */
+  .hub-header {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 50px;
+  }
+
+  .hub-kicker {
+    margin-top: 12px;
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
+  }
+
   .hub-pills-row {
     flex-wrap: wrap;
     justify-content: center;
@@ -1043,63 +1058,81 @@
     font-size: 0.84rem;
   }
 
-  /* Scene 1 — Horizontal Ticket */
+  /* Scene 1 — Horizontal Ticket (100% visible inside 390px height without clipping CTA!) */
   .scene-ticket {
-    gap: 8px;
+    gap: 4px;
+    padding: 0;
+    justify-content: center;
   }
 
   .ticket-header {
-    gap: 4px;
+    max-width: calc(100vw - 296px);
+    gap: 2px;
+  }
+
+  .ticket-header .ribbon-tail {
+    display: none;
   }
 
   .ticket-intro-title {
-    font-size: 1.26rem;
+    font-size: 0.86rem;
+    padding: 4px 12px;
   }
 
   .ticket-intro-subtitle {
-    font-size: 0.88rem;
-    line-height: 1.3;
+    display: none;
   }
 
-  .ticket-intro-highlight {
-    font-size: 0.96rem;
+  .ticket-stage {
+    transform: scale(0.84);
+    transform-origin: center top;
+    margin-bottom: -44px;
   }
 
   .ticket-main-inner {
-    padding: 12px 18px 10px;
-    gap: 8px;
+    padding: 10px 16px 10px;
+    gap: 6px;
   }
 
   .ticket-stub-inner {
-    padding: 12px 14px 10px 18px;
-    gap: 8px;
+    padding: 10px 12px 10px 16px;
+    gap: 6px;
   }
 
   .route-year {
-    font-size: 1.82rem;
+    font-size: 1.72rem;
   }
 
   .ticket-hint {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
+    margin: 0;
   }
 
-  /* Express Hub */
+  /* Express Hub — compact top header so 3D coach floating tag never overlaps! */
   .scene-hub {
-    padding-top: 8px;
-    padding-bottom: 10px;
+    padding-top: 2px;
+    padding-bottom: 6px;
+  }
+
+  .hub-header {
+    gap: 2px;
   }
 
   .hub-title {
-    font-size: 1.35rem;
+    font-size: 1.04rem;
+    padding: 3px 14px;
+  }
+
+  .hub-year-emblem {
+    margin-top: 0;
   }
 
   .hub-year-num {
-    font-size: 1.68rem;
+    font-size: 1.12rem;
   }
 
   .hub-subtitle {
-    font-size: 0.86rem;
-    padding-bottom: 4px;
+    display: none;
   }
 
   /* Welcome & Closing Collector's Cards */
@@ -1340,10 +1373,15 @@
     font-size: 0.68rem;
   }
 
+  .album-3d-hotspot {
+    top: 36%;
+    height: min(190px, 46vh);
+  }
+
   .album-closed-hud {
     position: fixed;
-    bottom: 8px;
-    gap: 4px;
+    bottom: 6px;
+    gap: 3px;
   }
 
   /* Single compact bottom row in landscape — frees ~45px height for the 2-page album! */
@@ -1425,12 +1463,21 @@
   }
 
   .card-fan-stage {
-    height: 170px;
+    height: 126px;
+    margin-top: -4px;
+    margin-bottom: 4px;
+    transform: scale(0.76);
+    transform-origin: center top;
   }
 
   .fan-card {
-    --card-w: 106px;
-    --card-h: 158px;
+    --card-w: 86px;
+    --card-h: 124px;
+  }
+
+  .fan-footer {
+    position: relative;
+    z-index: 20;
   }
 
   .fan-spotlight-card {
@@ -1546,13 +1593,14 @@
   }
 
   .cabin-envelope-hotspot {
-    height: 112px;
+    top: 46%;
+    height: 92px;
   }
 
   .cabin-env-pill {
-    margin-bottom: -24px;
-    padding: 5px 12px;
-    font-size: 0.66rem;
+    margin-bottom: -44px;
+    padding: 4px 11px;
+    font-size: 0.62rem;
   }
 
   .letter-folio-wrap {
@@ -1594,5 +1642,12 @@
   .finale-climax-name,
   .finale-signoff-name {
     font-size: clamp(1.95rem, 4.8vw, 2.75rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .journey-nav-btn {
+    font-size: 0.64rem;
+    padding: 8px 5px;
   }
 }
