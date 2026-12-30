@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
-import { initSky } from "./sky.js";
+import { initSky, burstGoldSparkles, launchCelebrationFirework } from "./sky.js";
+import { CONTENT } from "./content.js";
 import { initAudio, startMusic } from "./audio.js";
 import { initParticleCountdown } from "./particle-countdown.js";
 import { initTicketScene } from "./ticket-scene.js";
@@ -142,5 +143,74 @@ document.addEventListener("DOMContentLoaded", () => {
         ticketController?.play();
       }
     },
+  });
+
+  // Hidden Easter Egg: tapping "✦ A & O · 2027" in the top-left corner reveals 6 secret notes!
+  const eggBtn = document.getElementById("corner-easter-egg");
+  const eggToast = document.getElementById("secret-egg-toast");
+  const eggBadge = document.getElementById("secret-egg-badge");
+  const eggText = document.getElementById("secret-egg-text");
+  const secretNotes = CONTENT.secretNotes || [];
+  let secretIdx = 0;
+  let secretHideTimer = null;
+  let starRot = 0;
+
+  eggBtn?.addEventListener("click", () => {
+    if (!eggToast || !eggText || secretNotes.length === 0) return;
+    const note = secretNotes[secretIdx];
+    const currentNum = secretIdx + 1;
+    const total = secretNotes.length;
+    const isFinalSecret = currentNum === total;
+    secretIdx = (secretIdx + 1) % total;
+
+    const rect = eggBtn.getBoundingClientRect();
+    const sx = rect.left + rect.width * 0.35;
+    const sy = rect.top + rect.height * 0.5;
+    burstGoldSparkles(sx, sy, isFinalSecret ? 36 : 18, "#ffe49e");
+
+    const starEl = eggBtn.querySelector(".corner-sig-star");
+    if (starEl) {
+      starRot += 360;
+      starEl.style.transform = `rotate(${starRot}deg)`;
+    }
+
+    if (isFinalSecret) {
+      magicParticles?.celebrate?.("stars");
+      magicParticles?.celebrate?.("confetti");
+      launchCelebrationFirework(window.innerWidth * 0.5, window.innerHeight * 0.24, {
+        phrase: false,
+        grand: true,
+      });
+    }
+
+    if (eggBadge) {
+      eggBadge.textContent = total === 1
+        ? "✦ Secreto escondido ✦"
+        : isFinalSecret
+          ? `✦ Todos los secretos (${total} / ${total}) ✦`
+          : `✦ Secreto ${currentNum} / ${total} ✦`;
+    }
+    eggText.textContent = note;
+
+    if (secretHideTimer) clearTimeout(secretHideTimer);
+    eggToast.hidden = false;
+    gsap.killTweensOf(eggToast);
+    gsap.fromTo(
+      eggToast,
+      { opacity: 0, y: -8, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }
+    );
+
+    secretHideTimer = setTimeout(() => {
+      gsap.to(eggToast, {
+        opacity: 0,
+        y: -6,
+        duration: 0.36,
+        ease: "power2.in",
+        onComplete: () => {
+          eggToast.hidden = true;
+        },
+      });
+    }, isFinalSecret ? 6500 : 4800);
   });
 });

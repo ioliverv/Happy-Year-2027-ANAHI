@@ -1131,6 +1131,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding-right: 6px;
@@ -1620,6 +1621,27 @@
   .letter-airmail-stamp,
   .letter-seal-caption {
     display: none;
+  }
+
+  .letter-signoff-row {
+    gap: 8px;
+  }
+
+  .letter-tag-badge {
+    padding: 5px 11px;
+    gap: 5px;
+  }
+
+  .ltb-names,
+  .ltb-year {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .letter-signature {
+    font-size: 1.95rem;
+    padding: 0.04em 0.14em;
+    margin: 0;
   }
 
   .cabin-hud-bottom {

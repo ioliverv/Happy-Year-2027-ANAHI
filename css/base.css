@@ -143,7 +143,7 @@ body {
   filter: blur(22px);
 }
 
-/* Discreet Top-Left Corner Signature (balances top-right music button) */
+/* Discreet Top-Left Corner Signature (hidden interactive easter egg!) */
 .corner-signature {
   position: fixed;
   top: max(22px, env(safe-area-inset-top));
@@ -152,14 +152,36 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  pointer-events: none;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border: none;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
   user-select: none;
   opacity: 0.72;
+  transition: opacity 0.28s ease, transform 0.24s ease;
+}
+
+.corner-signature:hover,
+.corner-signature:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.corner-signature:active {
+  transform: scale(0.95);
 }
 
 .corner-sig-star {
+  display: inline-block;
   font-size: 0.68rem;
   color: var(--brass-gold);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.28s ease;
+}
+
+.corner-signature:hover .corner-sig-star {
+  text-shadow: 0 0 10px rgba(246, 214, 128, 0.85);
 }
 
 .corner-sig-text {
@@ -178,6 +200,48 @@ body {
   color: rgba(236, 200, 117, 0.74);
   padding-left: 8px;
   border-left: 1px solid rgba(236, 200, 117, 0.26);
+}
+
+/* Secret Easter Egg Floating Toast */
+.secret-egg-toast {
+  position: fixed;
+  top: calc(max(22px, env(safe-area-inset-top)) + 36px);
+  left: max(20px, env(safe-area-inset-left));
+  z-index: 95;
+  max-width: min(328px, calc(100vw - 40px));
+  padding: 12px 16px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(239, 208, 122, 0.56);
+  background: linear-gradient(155deg, rgba(16, 28, 56, 0.94) 0%, rgba(9, 16, 34, 0.96) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 16px 38px rgba(2, 6, 18, 0.74),
+    0 0 28px rgba(239, 208, 122, 0.2),
+    inset 0 1px 0 rgba(255, 246, 218, 0.26);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.secret-egg-badge {
+  font-family: var(--font-crest);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #efd07a;
+}
+
+.secret-egg-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #fff6e2;
 }
 
 .sky-canvas {

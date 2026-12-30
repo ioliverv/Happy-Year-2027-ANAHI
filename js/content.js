@@ -938,4 +938,11 @@ export const CONTENT = {
     signoffPrefix: "Con todo mi cariño y amor,",
     signoffName: "Oliver",
   },
+
+  /**
+   * Mensajito secreto oculto (Easter egg al tocar "✦ A & O · 2027" arriba a la izquierda)
+   */
+  secretNotes: [
+    "¿Sabías que cuando me pongo muy nervioso empiezo a ver para todos lados y me da muchísima hambre? Así que si un día me ves así contigo, ya sabes el secreto, jajaja.",
+  ],
 };

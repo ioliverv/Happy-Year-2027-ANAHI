@@ -141,11 +141,17 @@
     </div>
   </div>
 
-  <!-- Discreet Top-Left Signature Mark (balances top-right music toggle) -->
-  <div class="corner-signature" aria-hidden="true">
-    <span class="corner-sig-star">✦</span>
+  <!-- Discreet Top-Left Signature Mark (hidden interactive easter egg!) -->
+  <button type="button" id="corner-easter-egg" class="corner-signature" aria-label="Anahí y Oliver 2027">
+    <span class="corner-sig-star" aria-hidden="true">✦</span>
     <span class="corner-sig-text">A &amp; O</span>
     <span class="corner-sig-year">2027</span>
+  </button>
+
+  <!-- Hidden Secret Note Toast (revealed only when Anahí taps A & O · 2027!) -->
+  <div id="secret-egg-toast" class="secret-egg-toast" role="status" aria-live="polite" hidden>
+    <span id="secret-egg-badge" class="secret-egg-badge">✦ Secreto 1 / 6 ✦</span>
+    <p id="secret-egg-text" class="secret-egg-text"></p>
   </div>
 
   <!-- Minimal Floating Music Toggle (top-right, appears once music starts) -->
