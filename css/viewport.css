@@ -414,33 +414,126 @@
     padding: 28px 22px;
   }
 
-  /* Responsive Step 2 Journey Shell — Fixed 100dvh, internal scroll inside the album card only! */
+  /* Responsive Step 2 Journey Shell — Fixed 100dvh, clean proportions on phones! */
   .scene-journey {
     height: 100%;
     justify-content: space-between;
     gap: 8px;
-    padding: max(4px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom));
+    padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
     overflow: hidden;
   }
 
   .book-stage {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-height: 0;
-    overflow: hidden;
+    width: 100%;
+    padding: 6px 4px;
+    overflow: visible;
+    --book-w: min(410px, 94vw);
+    --book-h: 100%;
+  }
+
+  .album-3d-book.is-closed {
+    width: min(300px, 78vw);
+    height: min(390px, 56dvh);
   }
 
   .album-3d-book:not(.is-closed) {
+    width: min(410px, 94vw);
+    height: 100%;
     max-height: 100%;
     display: flex;
     flex-direction: column;
   }
 
+  .memory-book-leather {
+    inset: -5px -6px -7px -6px;
+    border-radius: 14px;
+  }
+
+  .book-silk-ribbon {
+    display: none;
+  }
+
   .memory-book {
+    height: 100%;
     max-height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(186, 138, 46, 0.38) transparent;
+  }
+
+  .book-page-left {
+    flex: 0 0 auto;
+    padding: 12px 14px 10px !important;
+    gap: 8px;
+    border-bottom: 1px dashed rgba(154, 114, 34, 0.24);
+  }
+
+  .book-page-right {
+    flex: 1 0 auto;
+    padding: 12px 14px 14px !important;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+
+  .album-photo-mat {
+    padding: 6px;
+    transform: none;
+  }
+
+  .book-photo-frame {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    max-height: min(200px, 25dvh);
+  }
+
+  .book-note-slot {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 10px 12px 10px 16px !important;
+  }
+
+  .book-read-more-row {
+    margin-top: 2px;
+  }
+
+  .station-read-more-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 14px;
+    font-size: 0.76rem;
+  }
+
+  .book-page-footer {
+    display: none;
+  }
+
+  .memory-reader-card {
+    width: 94vw;
+    height: 88dvh;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .mr-photo-mat {
+    height: clamp(135px, 21dvh, 185px);
+    padding: 6px;
+  }
+
+  .mr-title {
+    font-size: 1.24rem;
+  }
+
+  .mr-scroll-area {
+    padding: 12px 14px;
   }
 
   .train-hero-overlay {
@@ -716,28 +809,56 @@
     z-index: 30;
   }
 
-  /* Vagón 1 — Album Book Bottom Nav Symmetry without Overflow */
+  /* Vagón 1 — Album Book Bottom Nav Symmetry without Overflow or Line-Wrap */
+  .journey-controls {
+    width: 100%;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .journey-controls-meta {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .journey-hub-pill {
+    padding: 6px 11px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
   .journey-controls-nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     width: 100%;
   }
 
   .journey-nav-btn {
     min-width: 0 !important;
     width: 100%;
-    padding: 9px 10px;
-    font-size: 0.74rem;
-    gap: 5px;
+    padding: 9px 7px;
+    font-size: 0.7rem;
+    gap: 4px;
+    white-space: nowrap;
     justify-content: center;
   }
 
-  .journey-controls-meta {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+  .journey-nav-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .journey-counter {
+    font-size: 0.7rem;
+    padding: 0 2px;
+    white-space: nowrap;
   }
 
   /* Vagón 2 — Fixed Poker Card Spotlight scaled cleanly for phones */
@@ -1071,62 +1192,152 @@
     display: none;
   }
 
-  /* Vagón 1 — 2-Page Album Book stays side-by-side cleanly! */
+  /* Vagón 1 — 2-Page Album Book stays side-by-side cleanly on ALL landscape phones! */
   .scene-journey {
-    padding-top: 6px;
-    padding-bottom: 6px;
-    gap: 4px;
+    height: 100%;
+    padding: 6px 12px 6px;
+    gap: 5px;
+    overflow: hidden;
   }
 
   .route-bar {
-    padding: 5px 12px 4px;
+    width: calc(100% - 54px);
+    margin-left: 0;
+    margin-right: auto;
+    padding: 4px 10px 4px;
+    border-radius: 12px;
+  }
+
+  .route-stop-label {
+    font-size: 0.56rem;
+    padding: 1px 4px;
   }
 
   .book-stage {
-    --book-h: clamp(204px, 50dvh, 268px);
-    --book-w: min(calc(var(--book-h) * 1.66), 88vw);
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    padding: 4px 0;
+    overflow: visible;
+    --book-h: 100%;
+    --book-w: min(740px, 94vw);
+  }
+
+  .album-3d-book.is-closed {
+    width: min(230px, 34vw);
+    height: min(245px, 66dvh);
+  }
+
+  .album-3d-book:not(.is-closed) {
+    width: min(740px, 94vw);
+    height: 100%;
+    max-height: 100%;
+    display: block;
+  }
+
+  .memory-book-leather {
+    inset: -5px -8px -7px -8px;
+    border-radius: 12px;
+  }
+
+  .book-silk-ribbon {
+    display: none;
+  }
+
+  .memory-book {
+    height: 100% !important;
+    max-height: 100%;
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+    overflow: hidden !important;
   }
 
   .book-page {
-    padding: 8px 14px 8px;
+    padding: 8px 12px;
     gap: 4px;
+    min-height: 0;
+  }
+
+  .book-page-left {
+    height: 100%;
+    overflow: hidden;
+    border-bottom: none;
   }
 
   .book-page-right {
+    height: 100%;
     overflow-y: auto;
+    overscroll-behavior: contain;
     justify-content: flex-start;
   }
 
+  .station-pill {
+    font-size: 0.56rem;
+    padding: 3px 9px;
+  }
+
+  .album-photo-mat {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 4px;
+    transform: none;
+  }
+
+  .book-photo-frame {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .book-links-wrap {
+    flex-shrink: 0;
+  }
+
+  .station-link-pill {
+    padding: 3px 9px;
+    font-size: 0.62rem;
+  }
+
+  .station-meta-row,
+  .book-rule,
+  .note-quote-mark,
   .book-page-footer {
     display: none;
   }
 
-  .book-photo-frame {
-    min-height: 88px;
+  .station-title {
+    font-size: 1.06rem;
+    line-height: 1.12;
   }
 
-  .station-title {
-    font-size: 1.12rem;
+  .station-tag-slot {
+    font-size: 0.54rem;
+    padding: 2px 8px;
   }
 
   .station-date-line {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    line-height: 1.24;
   }
 
   .book-note-slot {
-    flex: 0 1 auto;
-    min-height: 44px;
-    padding: 5px 10px 5px 14px !important;
+    flex: 1 1 auto;
+    min-height: 36px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px 10px 6px 13px !important;
   }
 
   .book-note-slot .station-note-text {
-    font-size: 0.73rem;
-    line-height: 1.34;
+    font-size: 0.72rem;
+    line-height: 1.32;
   }
 
   .station-read-more-btn {
-    padding: 6px 12px;
-    font-size: 0.7rem;
+    width: auto;
+    padding: 5px 12px;
+    font-size: 0.68rem;
   }
 
   .album-closed-hud {
@@ -1135,21 +1346,67 @@
     gap: 4px;
   }
 
+  /* Single compact bottom row in landscape — frees ~45px height for the 2-page album! */
   .journey-controls {
-    gap: 4px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: min(740px, 95vw);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .journey-controls-meta {
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .journey-hub-pill {
+    padding: 5px 10px;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .journey-controls-nav {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .journey-nav-btn {
-    min-width: 146px;
-    padding: 7px 14px;
-    font-size: 0.74rem;
+    min-width: 0 !important;
+    width: auto;
+    padding: 6px 11px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    gap: 5px;
   }
 
-  /* Memory Reader Modal */
+  .journey-counter {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  /* Memory Reader Modal — stays 2-column cleanly in landscape! */
   .memory-reader-card {
+    grid-template-columns: 0.78fr 1.22fr !important;
+    grid-template-rows: 1fr !important;
+    width: min(760px, 94vw);
     height: 90dvh;
-    padding: 14px 18px;
+    padding: 12px 16px;
     gap: 14px;
+  }
+
+  .mr-photo-mat {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    padding: 6px;
   }
 
   /* Vagón 2 — Poker Fan & Spotlight */
