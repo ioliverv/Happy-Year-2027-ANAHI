@@ -455,67 +455,156 @@
     display: none;
   }
 
+  /* Mobile Portrait Exclusive Book Layout (<= 680px):
+     Row 1: Chapter Pill | Row 2: Compact Photo (left) + Title & Mini-phrase (right)
+     Row 3: Links | Row 4: Full-width White Message Box | Row 5: Read-More CTA — ZERO book scroll! */
   .memory-book {
     height: 100%;
     max-height: 100%;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(186, 138, 46, 0.38) transparent;
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) !important;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+    align-content: stretch;
+    column-gap: 10px !important;
+    row-gap: 8px !important;
+    padding: 11px 12px 11px !important;
+    overflow: hidden !important;
   }
 
-  .book-page-left {
-    flex: 0 0 auto;
-    padding: 12px 14px 10px !important;
-    gap: 8px;
-    border-bottom: 1px dashed rgba(154, 114, 34, 0.24);
+  .memory-book .book-page-left,
+  .memory-book .book-page-right {
+    display: contents !important;
   }
 
-  .book-page-right {
-    flex: 1 0 auto;
-    padding: 12px 14px 14px !important;
-    gap: 8px;
+  .memory-book .book-page-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .memory-book .station-pill {
+    padding: 4px 12px;
+    font-size: 0.62rem;
+  }
+
+  .memory-book .album-photo-mat {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    padding: 5px;
+    transform: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .memory-book .book-photo-frame {
+    width: 100%;
+    height: clamp(118px, 17.5dvh, 146px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    overflow: hidden;
+  }
+
+  .memory-book .station-meta-row,
+  .memory-book .book-rule,
+  .memory-book .book-page-footer {
+    display: none !important;
+  }
+
+  .memory-book .station-heading-block {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .memory-book .station-title {
+    font-size: clamp(1.12rem, 4.8vw, 1.38rem) !important;
+    line-height: 1.12 !important;
+    margin: 0 !important;
+    text-align: left;
+  }
+
+  .memory-book .station-submeta-row {
     justify-content: flex-start;
   }
 
-  .album-photo-mat {
-    padding: 6px;
-    transform: none;
+  .memory-book .station-tag-slot {
+    font-size: 0.56rem;
+    padding: 2px 8px;
   }
 
-  .book-photo-frame {
-    aspect-ratio: 16 / 10;
+  .memory-book .station-date-line {
+    font-size: clamp(0.74rem, 3.1vw, 0.82rem) !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    text-align: left;
+  }
+
+  .memory-book .book-links-wrap {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .memory-book .station-links-row {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .memory-book .station-link-pill {
+    padding: 4px 10px;
+    font-size: 0.66rem;
+  }
+
+  .memory-book .book-note-slot {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    flex: initial;
     min-height: 0;
-    max-height: min(200px, 25dvh);
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    justify-content: center;
+    padding: 13px 15px 13px 20px !important;
+    margin: 0;
   }
 
-  .book-note-slot {
-    flex: 0 0 auto;
-    min-height: 0;
-    overflow: visible;
-    padding: 10px 12px 10px 16px !important;
+  .memory-book .book-note-slot .note-quote-mark {
+    font-size: 1.45rem;
+    line-height: 0.8;
+    margin-bottom: 2px;
   }
 
-  .book-read-more-row {
-    margin-top: 2px;
+  .memory-book .book-note-slot .station-note-text {
+    font-size: clamp(0.94rem, 4vw, 1.06rem) !important;
+    line-height: 1.54 !important;
   }
 
-  .station-read-more-btn {
+  .memory-book .book-read-more-row {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin: 0;
+  }
+
+  .memory-book .station-read-more-btn {
     width: 100%;
     justify-content: center;
     padding: 9px 14px;
     font-size: 0.76rem;
-  }
-
-  .book-page-footer {
-    display: none;
   }
 
   .memory-reader-card {
@@ -876,6 +965,29 @@
     white-space: nowrap;
   }
 
+  /* Vagón 2 — Twin 6+6 Card Fan in Mobile Portrait (ALL 12 cards 100% visible on screen!) */
+  .card-fan-stage {
+    height: min(332px, 46dvh);
+  }
+
+  .fan-card {
+    --card-w: clamp(86px, 24vw, 106px);
+    --card-h: clamp(128px, 35vw, 154px);
+  }
+
+  .fan-card-num {
+    font-size: 0.66rem;
+  }
+
+  .fan-card-title {
+    font-size: 0.66rem;
+    line-height: 1.16;
+  }
+
+  .fan-card-status {
+    font-size: 0.44rem;
+  }
+
   /* Vagón 2 — Fixed Poker Card Spotlight scaled cleanly for phones */
   .fan-spotlight-card {
     width: min(360px, 92vw) !important;
@@ -1022,7 +1134,7 @@
     min-height: 100dvh;
     max-height: 100dvh;
     overflow: hidden !important;
-    padding: max(8px, env(safe-area-inset-top)) 14px max(8px, env(safe-area-inset-bottom));
+    padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
 
   .coach-guide-card,
@@ -1084,9 +1196,18 @@
   }
 
   .ticket-stage {
-    transform: scale(0.84);
+    transform: scale(0.76);
     transform-origin: center top;
-    margin-bottom: -44px;
+    margin-bottom: -66px;
+  }
+
+  .stub-barcode-wrap {
+    display: none;
+  }
+
+  .ticket-intro-highlight {
+    font-size: 0.86rem;
+    margin: 0;
   }
 
   .ticket-main-inner {
@@ -1282,41 +1403,56 @@
     max-height: 100%;
     display: grid !important;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+    grid-template-rows: 1fr !important;
+    gap: 0 !important;
+    padding: 0 !important;
     overflow: hidden !important;
   }
 
-  .book-page {
+  .memory-book .book-page-left,
+  .memory-book .book-page-right {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .memory-book .book-page-header,
+  .memory-book .album-photo-mat,
+  .memory-book .station-heading-block,
+  .memory-book .book-links-wrap,
+  .memory-book .book-note-slot,
+  .memory-book .book-read-more-row {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .memory-book .book-page {
     padding: 8px 12px;
     gap: 4px;
     min-height: 0;
   }
 
-  .book-page-left {
+  .memory-book .book-page-left {
     height: 100%;
     overflow: hidden;
     border-bottom: none;
   }
 
-  .book-page-right {
+  .memory-book .book-page-right {
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
     justify-content: flex-start;
   }
 
-  .station-pill {
-    font-size: 0.56rem;
-    padding: 3px 9px;
-  }
-
-  .album-photo-mat {
+  .memory-book .album-photo-mat {
     flex: 1 1 0;
     min-height: 0;
+    max-height: none;
     padding: 4px;
     transform: none;
   }
 
-  .book-photo-frame {
+  .memory-book .book-photo-frame {
     height: 100%;
     min-height: 0;
     max-height: none;

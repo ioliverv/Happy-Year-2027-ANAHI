@@ -193,23 +193,49 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
   // Compute the natural curved 3D poker-hand resting pose for card `i`
   function getFanPose(i, { hoverIdx = -1 } = {}) {
     const total = pastWishes.length;
+    const isMobilePortrait = window.innerWidth <= 680 && window.innerHeight > 500;
+    const isCompact = window.innerWidth <= 920;
+
+    // Exclusive Mobile Portrait 2-row twin-fan (6 cards top + 6 cards bottom) so ALL 12 cards fit 100% on-screen!
+    if (isMobilePortrait) {
+      const perRow = 6;
+      const row = i < perRow ? 0 : 1;
+      const col = i % perRow;
+      const rel = col - (perRow - 1) * 0.5; // -2.5 .. +2.5
+      const norm = rel / ((perRow - 1) * 0.5); // -1 .. +1
+      const maxSpreadX = Math.min(window.innerWidth * 0.255, 98);
+      let x = norm * maxSpreadX;
+      let y = (row === 0 ? -74 : 74) + norm * norm * 14;
+      let rot = norm * 10;
+      let scale = 1;
+      let z = (row === 0 ? 10 : 22) + Math.round((1 - Math.abs(norm)) * 6);
+
+      if (hoverIdx >= 0 && hoverIdx !== i && Math.floor(hoverIdx / perRow) === row) {
+        const diff = i - hoverIdx;
+        x += Math.sign(diff) * 14 * Math.max(0.3, 1 - Math.abs(diff) * 0.2);
+      }
+      if (hoverIdx === i) {
+        y -= 18;
+        rot *= 0.4;
+        scale = 1.1;
+        z = 42;
+      }
+      return { x, y, rot, scale, z };
+    }
+
     const mid = (total - 1) * 0.5;
     const rel = i - mid; // -5.5 .. +5.5
     const norm = mid > 0 ? rel / mid : 0; // -1 .. +1
-    const isMobile = window.innerWidth <= 680;
-    const isCompact = window.innerWidth <= 920;
 
-    const maxSpreadX = isMobile
-      ? Math.min(window.innerWidth * 0.36, 132)
-      : isCompact
-        ? Math.min(window.innerWidth * 0.39, 320)
-        : Math.min(window.innerWidth * 0.36, 400);
+    const maxSpreadX = isCompact
+      ? Math.min(window.innerWidth * 0.39, 320)
+      : Math.min(window.innerWidth * 0.36, 400);
 
-    const maxAngle = isMobile ? 22 : 28;
-    const archDrop = isMobile ? 38 : 66;
+    const maxAngle = 28;
+    const archDrop = 66;
 
     let x = norm * maxSpreadX;
-    let y = norm * norm * archDrop - (isMobile ? 4 : 12);
+    let y = norm * norm * archDrop - 12;
     let rot = norm * maxAngle;
     let scale = 1;
     let z = 10 + Math.round((1 - Math.abs(norm)) * 8);
@@ -217,15 +243,15 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     // Part neighboring cards gently so the hovered card stands proud like a real hand!
     if (hoverIdx >= 0 && hoverIdx !== i) {
       const diff = i - hoverIdx;
-      const pushMag = isMobile ? 20 : 34;
+      const pushMag = 34;
       const falloff = Math.max(0.28, 1 - Math.abs(diff) * 0.14);
       x += Math.sign(diff) * pushMag * falloff;
     }
 
     if (hoverIdx === i) {
-      y -= isMobile ? 28 : 42;
+      y -= 42;
       rot *= 0.45;
-      scale = isMobile ? 1.12 : 1.14;
+      scale = 1.14;
       z = 36;
     }
 
