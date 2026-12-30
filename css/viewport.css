@@ -824,8 +824,31 @@
   }
 
   .book-stage {
-    --book-h: clamp(340px, 46vh, 430px);
-    --book-w: min(calc(var(--book-h) * 1.66), 94vw);
+    --book-h: clamp(360px, 50dvh, 450px);
+    --book-w: min(calc(var(--book-h) * 1.62), 94vw);
+  }
+
+  .memory-book {
+    height: 100% !important;
+    max-height: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    overflow: hidden;
+  }
+
+  .book-page-left,
+  .book-page-right {
+    padding: 16px 18px;
+    min-height: 0;
+  }
+
+  .album-photo-mat {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .book-photo-frame {
+    height: 100%;
+    min-height: 0;
   }
 
   .journey-nav-btn {
