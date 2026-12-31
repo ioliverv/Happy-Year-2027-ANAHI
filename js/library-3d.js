@@ -47,6 +47,7 @@ export function initLibrary3D(canvasId = "library-3d-canvas") {
   let renderer = null;
   let scene = null;
   let camera = null;
+  let bookTextures = [];
   let rafId = null;
   let isActive = false;
   let lastTime = 0;
@@ -1001,6 +1002,7 @@ export function initLibrary3D(canvasId = "library-3d-canvas") {
     const pageEdgeTex = createPageEdgeTexture();
     const innerLeftTex = createInnerPageTexture("left");
     const innerRightTex = createInnerPageTexture("right");
+    bookTextures = [colorTex, emissiveTex, metalTex, insideTex, innerLeftTex, innerRightTex, pageEdgeTex];
 
     const matCoverFront = new THREE.MeshStandardMaterial({
       map: colorTex,
@@ -1051,7 +1053,9 @@ export function initLibrary3D(canvasId = "library-3d-canvas") {
     // Subtle warm golden inner-book glow that blooms ONLY once pages actually open (zero glare on closed cover!)
     bookInnerGlow = new THREE.PointLight(0xffcf72, 0, 3.8, 1.8);
     bookInnerGlow.position.set(-BOOK_W * 0.3, 0.08, 0.28);
-    bookRig.add(bookInnerGlow);
+    // Keep the light count constant when the book gives way to the HTML pages.
+    // Otherwise the room needs a new set of shaders during the handoff.
+    coachRig.add(bookInnerGlow);
 
     // 5a. Thick Hardcover Back Board (Coach Steel-Blue + Brushed Brass edges)
     const backCoverMats = [matBrass, matDarkIron, matBrass, matBrass, matCoverInside, matCoachBlue];
@@ -1389,6 +1393,9 @@ export function initLibrary3D(canvasId = "library-3d-canvas") {
 
       // Warm golden light blooming gently ONLY after the cover opens past ~40deg (never washes out closed cover!)
       if (bookInnerGlow) {
+        bookInnerGlow.position.set(-BOOK_W * 0.3, 0.08, 0.28);
+        bookRig.updateMatrix();
+        bookInnerGlow.position.applyMatrix4(bookRig.matrix);
         const innerOpen = clamp01((swing - 0.24) / 0.55);
         bookInnerGlow.intensity = Math.sin(innerOpen * Math.PI * 0.85) * 3.4 * bookAnim.fade;
       }
@@ -1442,6 +1449,7 @@ export function initLibrary3D(canvasId = "library-3d-canvas") {
       }
     }
 
+    if (!bookAnim.visible && bookInnerGlow) bookInnerGlow.intensity = 0;
     renderer.render(scene, camera);
   }
 
@@ -1563,7 +1571,19 @@ export function initLibrary3D(canvasId = "library-3d-canvas") {
     if (stageEl) stageEl.hidden = true;
   }
 
+  async function prepare() {
+    if (isActive || renderer || !initThree()) return;
+    await renderer.compileAsync(scene, camera);
+    // Upload at most one cover or page per idle period, including hidden pages.
+    for (const texture of bookTextures) {
+      await new Promise(resolve => window.requestIdleCallback(() => resolve()));
+      if (document.hidden) return;
+      renderer.initTexture(texture);
+    }
+  }
+
   return {
+    prepare,
     enter,
     hide,
     openBook3D,

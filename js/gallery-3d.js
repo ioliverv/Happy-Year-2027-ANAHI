@@ -512,5 +512,5 @@ export function initGallery3D(canvasId = "gallery-3d-canvas") {
     if (stageEl) stageEl.hidden = true;
   }
 
-  return { enter, hide };
+  return { enter, hide, prepare: () => !isActive && initThree() && renderer.compileAsync(scene, camera) };
 }

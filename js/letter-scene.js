@@ -2559,5 +2559,5 @@ export function initLetterScene({ onReturnToHub, magicParticles } = {}) {
   celebrateBtn?.addEventListener("click", fireCelebrationSalvo);
   returnBtn?.addEventListener("click", leaveToHub);
 
-  return { enter, hide, reset };
+  return { enter, hide, reset, prepare: () => !isActive && initThreeCabin() && renderer.compileAsync(threeScene, camera) };
 }

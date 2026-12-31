@@ -1168,6 +1168,7 @@ export function initJourneyScene({ onComplete, onReturnToHub, magicParticles, tr
   buildRouteBar();
 
   return {
+    prepare: library3D?.prepare,
     enter,
     hide,
     reset,

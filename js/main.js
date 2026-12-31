@@ -22,6 +22,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const magicParticles = initMagicParticles("magic-particles-canvas");
   const train3D = initTrain3D("express-3d-canvas");
+  // Prepare the next scene during idle time, without gating any transition.
+  const scheduled = new Set();
+  function prepare(controller) {
+    if (!controller?.prepare || scheduled.has(controller) || !window.requestIdleCallback) return;
+    scheduled.add(controller);
+    window.requestIdleCallback(async () => {
+      if (document.hidden) return;
+      try {
+        await controller.prepare();
+      } catch (error) {
+        console.warn("Preparación 3D:", error);
+      }
+    });
+  }
+  prepare(train3D);
   const expressStage = document.getElementById("express-stage");
 
   let hubController = null;
@@ -108,10 +123,12 @@ document.addEventListener("DOMContentLoaded", () => {
     onSelectCoach: (coachId) => {
       if (coachId === "memories") {
         journeyController?.enter({ startIndex: 0, directToCards: true });
+        prepare(wishesController);
       } else if (coachId === "fulfilled") {
         wishesController?.enter({ act: "past" });
       } else if (coachId === "promises") {
         wishesController?.enter({ act: "new" });
+        prepare(letterController);
       } else if (coachId === "song") {
         songController?.enter();
       } else if (coachId === "letter") {
@@ -126,9 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
       // Dissolve the golden ticket into stardust that sweeps down to sculpt the 3D Midnight Express Hub!
       magicParticles?.morphTicketToTrain(ticketRect);
       hubController?.enter({ arrival: true });
+      prepare(journeyController);
     },
     onBoarded: () => {
       hubController?.enter({ arrival: true });
+      prepare(journeyController);
     },
   });
 

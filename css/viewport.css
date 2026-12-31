@@ -1815,8 +1815,8 @@
   }
 }
 
-/* Keep the complete ticket reachable on short portrait screens without shrinking its text. */
-@media (max-width: 680px) and (max-height: 740px) and (orientation: portrait) {
+/* Short screens may still use the vertically stacked ticket after rotation. */
+@media (max-width: 680px) and (max-height: 740px) {
   .scene-ticket {
     justify-content: flex-start;
     overflow-y: auto;
@@ -1831,30 +1831,146 @@
   }
 }
 
+@media (max-width: 680px) and (orientation: landscape) {
+  .scene-ticket { padding-block: 6px 16px; }
+  .ticket-stage { margin-bottom: -100px; }
+  .ticket-header { max-width: calc(100% - 110px); }
+}
+
+.fan-deck-prompt {
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+  .hub-coach-pills { gap: 5px; flex-wrap: nowrap; }
+  .hub-pill-btn { padding: 6px clamp(4px, 2vw, 8px); gap: 3px; }
+  .hub-actions-row { gap: 6px; max-width: 100%; }
+  .hub-actions-row :is(.wishes-cta-btn, .wishes-ghost-btn) {
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: .78rem;
+    min-height: 36px;
+    text-wrap: balance;
+  }
+  .exp3d-bottom-dock { max-width: 100%; padding-inline: 0; gap: 7px; }
+  .exp3d-mobile-pan { max-width: 100%; gap: 3px; }
+  .exp3d-pan-btn { padding: 7px 8px; letter-spacing: .04em; text-wrap: balance; }
+  .exp3d-meta-row, .wishes-new-controls { gap: 6px; }
+  .exp3d-meta-row .wishes-counter-pill { padding-inline: 8px; letter-spacing: .07em; }
+  .wishes-new-controls button { padding: 8px 10px; font-size: .76rem; min-height: 34px; }
+}
+
+@media (max-width: 540px) {
+  .hub-actions-row {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 38px repeat(2, minmax(0, 1fr)) 38px;
+  }
+  #hub-prev-btn { grid-column: 1; grid-row: 1; }
+  #hub-enter-btn { grid-column: 2 / 4; grid-row: 1; }
+  #hub-next-btn { grid-column: 4; grid-row: 1; }
+  #hub-fx-btn { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .hub-actions-row:has(#hub-back-to-finale-btn:not([hidden])) #hub-fx-btn { grid-column: 1 / 3; justify-self: end; }
+  #hub-back-to-finale-btn { grid-column: 3 / 5; grid-row: 2; justify-self: start; }
+}
+
+@media (max-height: 400px) and (orientation: landscape) {
+  .hub-bottom-dock, .hub-actions-row { gap: 5px; }
+  .hub-actions-row :is(.wishes-cta-btn, .wishes-ghost-btn) { font-size: .74rem; padding: 7px 10px; }
+  .exp3d-bottom-dock { gap: 4px; }
+  .wishes-new-controls { gap: 5px; }
+  .wishes-new-controls button { font-size: .73rem; padding: 6px 9px; }
+}
+
+@media (max-width: 460px) {
+  .fan-deck-prompt { padding-inline: 12px; letter-spacing: .08em; }
+  .journey-controls-nav .journey-nav-btn {
+    white-space: normal;
+    text-wrap: balance;
+    text-align: center;
+    line-height: 1.2;
+    min-height: 38px;
+    padding: 5px 7px;
+  }
+  .journey-controls-nav .journey-nav-btn svg { flex: none; }
+}
+
+@media (max-width: 740px) and (max-height: 560px) and (orientation: landscape) {
+  .journey-controls { max-width: 100%; gap: 5px; }
+  .journey-controls-meta, .journey-controls-nav { flex-shrink: 1; min-width: 0; gap: 4px; }
+  .journey-controls :is(.journey-hub-pill, .journey-nav-btn) {
+    white-space: normal;
+    text-wrap: balance;
+    justify-content: center;
+    line-height: 1.2;
+    min-height: 32px;
+    padding: 4px 7px;
+    gap: 4px;
+  }
+  .journey-controls .journey-hub-pill { letter-spacing: .04em; }
+  .journey-controls .journey-counter { flex: none; }
+}
+
 .reading-hint {
   position: absolute;
   z-index: 30;
-  left: 50%;
+  left: 0;
   top: 0;
-  transform: translate(-50%, -100%);
+  transform: translateY(-100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(transparent, rgba(7, 12, 26, .78) 56%, #070c1af5);
   pointer-events: none;
   user-select: none;
-  white-space: nowrap;
-  padding: 4px 11px;
-  border: 1px solid #e8c57999;
-  border-radius: 999px;
-  background: #161c2ef5;
-  color: #ffe6aa;
-  font: italic 600 13px/1.25 Georgia, serif;
   visibility: hidden;
   opacity: 0;
 }
 
+.reading-hint > span {
+  display: flex;
+  align-items: center;
+  gap: .28em;
+  margin-bottom: 9px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  border: 1px solid #ffe6a5;
+  border-radius: 999px;
+  background: #101629;
+  color: #fffbef;
+  box-shadow: 0 3px 10px #03061188;
+  font: 500 14px/1.25 var(--font-sans);
+}
+
+.reading-hint strong {
+  font-weight: 800;
+  color: #ffdb84;
+}
+
+.reading-hint > span::after {
+  content: "↓";
+  margin-left: 4px;
+  color: #ffdb84;
+  font: bold 19px/1 Georgia, serif;
+}
+
+.reading-hint.is-compact > span { padding: 2px 10px; margin-bottom: 2px; }
+.reading-hint.is-compact > span > span { display: none; }
+
 .reading-hint-ticket {
   position: fixed;
   top: auto;
-  bottom: max(8px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  height: calc(82px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: none;
 }
 
 .reading-hint.is-visible {
@@ -1877,23 +1993,28 @@
 
 .fan-card { container-type: inline-size; }
 
-@container (width < 145px) {
-  .fc-center { padding: 0; gap: 5px; }
-  .fc-title { font-size: 14px; line-height: 1.12; }
-  .fc-roman, .fc-status-label, .fc-center-rule, .fc-idx-suit { display: none; }
-  .fc-medallion { width: 34px; height: 34px; }
-}
+/* The outer cards expose only their indices; the reader always has the full title. */
+.fc-title, .fc-status-label, .fc-center-rule { display: none; }
+.fan-card-face-front .fc-center { padding: 0; gap: 6cqw; }
+.fc-idx-tl { top: 11cqw; left: 11cqw; }
+.fc-idx-br { bottom: 11cqw; right: 11cqw; }
+.fc-idx-num, .fc-idx-suit { font-size: clamp(10px, 12cqw, 15px); }
+.fc-roman { font-size: clamp(8px, 10cqw, 13px); }
+.fc-medallion { width: 46cqw; height: 46cqw; }
+.fc-medallion .wish-emblem-svg, .fc-ornament { width: 26cqw; height: 26cqw; }
+.fan-card-face-front { padding: 0; border-radius: 10cqw; }
+.fan-card-frame { inset: 5cqw; border-radius: 8cqw; }
+.fc-corner { width: 14cqw; height: 14cqw; }
 
-@container (width < 105px) {
-  .fc-title, .fc-idx-br { display: none; }
-  .fan-card-face-front { padding: 0; border-radius: 12cqw; }
-  .fan-card-frame { inset: 5cqw; border-radius: 9cqw; }
-  .fc-idx-tl { top: 16cqw; left: 50%; transform: translateX(-50%); }
-  .fc-idx-num { font-size: clamp(10px, 21cqw, 16px); }
-  .fc-center { top: 10cqw; }
-  .fc-medallion { width: 54cqw; height: 54cqw; }
-  .fc-medallion .wish-emblem-svg, .fc-ornament { width: 32cqw; height: 32cqw; }
-  .fc-corner { width: 16cqw; height: 16cqw; }
+@container (min-width: 135px) {
+  .card-fan-stage:not(.is-stacked) .fan-card.is-hovered .fc-title,
+  .card-fan-stage:not(.is-stacked) .card-fan-deck:not(:has(.is-hovered)):not(.is-double) .fan-card:nth-child(7) .fc-title,
+  .card-fan-stage:not(.is-stacked) .card-fan-deck.is-double:not(:has(.is-hovered)) .fan-card:nth-child(6n + 4) .fc-title {
+    display: block;
+    width: 78%;
+    font-size: 14px;
+  }
+  .fc-medallion { width: 38cqw; height: 38cqw; }
 }
 
 @media (max-width: 380px) and (orientation: portrait) {
@@ -1907,9 +2028,16 @@
   }
 }
 
-@media (max-height: 700px) and (orientation: portrait) {
+@media (max-height: 740px) {
   .cabin-envelope-hotspot { align-items: flex-start; }
   .cabin-env-pill { margin: -48px 0 0; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .cabin-env-pill { margin-top: -38px; }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
   .scene-wishes:has(.wishes-act-fan:not([hidden])) { padding: 40px 0 6px; }
   .wishes-act-fan { padding: 0; gap: 4px; }
   .wishes-act-fan .wishes-subtitle { line-height: 1.2; margin-top: 4px; }
@@ -1925,6 +2053,10 @@
 }
 
 @media (max-height: 375px) and (orientation: landscape) {
+  .mr-rule { margin-block: 4px; }
+  .mr-footer { margin-top: 5px; padding-top: 5px; }
+  .mr-scroll-area { padding: 6px 10px; }
+  .mr-nav-btn span { display: none; }
   .song-header { gap: 3px; }
   .song-header .wishes-subtitle { margin-block: 0; line-height: 1.2; }
   .song-shell, .song-center-stage, .song-controls-box { gap: 3px; }
@@ -1934,7 +2066,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reading-hint.is-visible {
-    transition: opacity 220ms ease;
-  }
+  .reading-hint { transition: opacity 140ms ease, visibility 0s 140ms; }
+  .reading-hint.is-visible { transition-delay: 0s; }
 }

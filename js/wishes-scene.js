@@ -190,37 +190,37 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     }
   }
 
-  // Fit complete rows in the space between the heading and the controls.
+  // Two six-card poker hands in portrait, one wide hand in landscape.
   let fanLayout;
   function measureFanSpread() {
     const width = fanDeck.clientWidth;
     const height = fanDeck.clientHeight;
-    const gap = Math.min(width, height) < 300 ? 6 : 10;
-    let best = 0;
-    for (const cols of [3, 4, 6, 12]) {
-      const rows = Math.ceil(fanCards.length / cols);
-      const size = Math.min(164, width / cols - gap, (height / rows - gap) / 1.48);
-      if (size <= best) continue;
-      best = size;
-      fanLayout = { cols, rows, dx: size + gap, dy: size * 1.48 + gap };
-    }
-    if (!best) return fanLayout;
-    fanDeck.style.setProperty("--dealt-width", `${best}px`);
-    fanDeck.style.setProperty("--dealt-height", `${best * 1.48}px`);
+    if (!width || !height) return fanLayout;
+    const rows = (width < 680 && height > 210) || height > width * 0.65 ? 2 : 1;
+    const cols = fanCards.length / rows;
+    const angle = rows === 2 ? 10 : 14;
+    const cardWidth = Math.min(164, width / (rows === 2 ? 3.65 : 6.7), (height / rows - 12) / 1.84);
+    const cardHeight = cardWidth * 1.48;
+    const span = Math.min(width - cardWidth * 1.42, (cols - 1) * cardWidth * 0.72);
+    const dy = Math.min(height / rows, cardHeight * 1.22 + 8);
+    fanLayout = { cols, dx: span / (cols - 1), dy, rows, angle, arch: cardHeight * 0.12 };
+    fanDeck.style.setProperty("--dealt-width", `${cardWidth}px`);
+    fanDeck.style.setProperty("--dealt-height", `${cardHeight}px`);
+    fanDeck.classList.toggle("is-double", rows === 2);
     return fanLayout;
   }
 
-  function getFanPose(i, { cols, rows, dx, dy }, hoverIdx = -1) {
+  function getFanPose(i, { cols, rows, dx, dy, angle, arch }, hoverIdx = -1) {
     const column = i % cols - (cols - 1) / 2;
     const row = Math.floor(i / cols) - (rows - 1) / 2;
     const norm = column * 2 / (cols - 1);
     const hover = i === hoverIdx;
     return {
       x: column * dx,
-      y: row * dy + (norm * norm - 0.5) * 2,
-      rot: hover ? 0 : norm * 1.2,
-      scale: hover ? 1.035 : 1,
-      z: hover ? 36 : 10 + i,
+      y: row * dy + (norm * norm - 0.5) * arch - (hover ? 5 : 0),
+      rot: norm * angle * (hover ? 0.4 : 1),
+      scale: hover ? 1.04 : 1,
+      z: hover ? 36 : 10 + Math.round((1 - Math.abs(norm)) * 10),
     };
   }
 
@@ -1287,6 +1287,7 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
   buildLanterns();
 
   return {
+    prepare: gallery3D?.prepare,
     enter,
     hide,
     reset,

@@ -649,6 +649,7 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
 
+    ctx.lineCap = "round";
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.px = p.x;
@@ -684,7 +685,9 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
 
       if (p.alpha <= 0.02) continue;
 
-      const stepLen = Math.hypot(p.x - p.px, p.y - p.py);
+      const stepX = p.x - p.px;
+      const stepY = p.y - p.py;
+      const stepSq = stepX * stepX + stepY * stepY;
       const shimmerDist = Math.abs(p.x - waveX);
       const shimmerBoost =
         !p.isSpare && shimmerDist < 70 ? (1 - shimmerDist / 70) * 0.45 : 0;
@@ -692,7 +695,8 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
       const drawAlpha = Math.min(1, p.alpha * twinkle + shimmerBoost);
 
       // Silky capped comet motion trail while particles glide between numerals
-      if (stepLen > 1.8 && !p.isSpare) {
+      if (!p.isSpare && stepSq > 1.8 * 1.8) {
+        const stepLen = Math.sqrt(stepSq);
         const tailLen = Math.min(9.5, stepLen * 1.4);
         const nx = (p.x - p.px) / stepLen;
         const ny = (p.y - p.py) / stepLen;
@@ -700,22 +704,29 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
         ctx.strokeStyle =
           p.sprite === "ice" ? "#cfe6ff" : p.sprite === "white" ? "#ffffff" : "#ffdf8c";
         ctx.lineWidth = p.coreR * 1.35;
-        ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(p.x - nx * tailLen, p.y - ny * tailLen);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
       }
 
-      // Soft radial glow halo sprite
-      const spriteImg = sprites[p.sprite];
-      const glowSize = p.size * (1.82 + shimmerBoost * 1.05);
-      ctx.globalAlpha = drawAlpha * (p.isHero ? 0.88 : 0.58);
-      ctx.drawImage(spriteImg, p.x - glowSize / 2, p.y - glowSize / 2, glowSize, glowSize);
+      p.drawAlpha = drawAlpha;
+      p.glowSize = p.size * (1.82 + shimmerBoost * 1.05);
+    }
 
+    // Additive blending allows consecutive image draws without switching
+    // between canvas paths and textures for every single particle.
+    for (const p of particles) {
+      if (p.alpha <= 0.02) continue;
+      const spriteImg = sprites[p.sprite];
+      const glowSize = p.glowSize;
+      ctx.globalAlpha = p.drawAlpha * (p.isHero ? 0.88 : 0.58);
+      ctx.drawImage(spriteImg, p.x - glowSize / 2, p.y - glowSize / 2, glowSize, glowSize);
+    }
+    for (const p of particles) {
       // Bright pinpoint stardust core
-      if (!p.isSpare) {
-        ctx.globalAlpha = drawAlpha * 0.85;
+      if (!p.isSpare && p.alpha > 0.02) {
+        ctx.globalAlpha = p.drawAlpha * 0.85;
         ctx.fillStyle = p.sprite === "gold" ? "#fff5d2" : "#ffffff";
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.coreR, 0, Math.PI * 2);

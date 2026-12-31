@@ -2195,6 +2195,7 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
   }
 
   return {
+    prepare: () => !isActive && renderer.compileAsync(scene, camera),
     enter,
     setCameraMode,
     setHubCoach,
