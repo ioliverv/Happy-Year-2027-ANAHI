@@ -428,16 +428,24 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
   backRail.position.set(-9, -0.045, -0.62);
   trackGroup.add(backRail);
 
-  const sleepers = [];
+  // Each batch spans the whole moving landscape. Individual trees and
+  // sleepers wrap around the track, so a fixed bounding sphere would go stale.
+  function movingInstances(geometry, material, count, parent = trackGroup) {
+    const mesh = new THREE.InstancedMesh(geometry, material, count);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.frustumCulled = false;
+    parent.add(mesh);
+    return mesh;
+  }
+
   const sleeperSpacing = 0.72;
   const sleeperCount = 112;
   const sleeperSpan = sleeperCount * sleeperSpacing;
   const sleeperGeo = new THREE.BoxGeometry(0.18, 0.08, 1.72);
+  const sleepers = movingInstances(sleeperGeo, matSleeper, sleeperCount);
+  const sleeperMatrix = new THREE.Matrix4();
   for (let i = 0; i < sleeperCount; i++) {
-    const s = new THREE.Mesh(sleeperGeo, matSleeper);
-    s.position.set(-9 - sleeperSpan / 2 + i * sleeperSpacing, -0.11, 0);
-    trackGroup.add(s);
-    sleepers.push(s);
+    sleepers.setMatrixAt(i, sleeperMatrix.makeTranslation(-9 - sleeperSpan / 2 + i * sleeperSpacing, -0.11, 0));
   }
 
   // Scrolling 3D Snow-Dusted Alpine Pine Forest & Glowing Vintage Lantern Posts
@@ -474,29 +482,33 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     { fol: new THREE.ConeGeometry(0.36, 0.76, 7), snow: new THREE.ConeGeometry(0.27, 0.37, 7), y: 1.92, sy: 2.13 },
   ];
 
-  function buildSnowPine(scale = 1, { far = false } = {}) {
-    const tree = new THREE.Group();
-    const trunk = new THREE.Mesh(pineTrunkGeo, matDarkIron);
-    trunk.position.y = 0.25;
-    tree.add(trunk);
-
-    const fMat = far ? matPineFar : matPineDark;
-    const sMat = far ? matPineSnowFar : matPineSnow;
-
-    for (let t = 0; t < pineTiers.length; t++) {
-      const tier = pineTiers[t];
-      const foliage = new THREE.Mesh(tier.fol, fMat);
-      foliage.position.y = tier.y;
-      tree.add(foliage);
-
-      const snowCap = new THREE.Mesh(tier.snow, sMat);
-      snowCap.position.y = tier.sy;
-      tree.add(snowCap);
+  function createForest(count, far) {
+    const parts = [{ mesh: movingInstances(pineTrunkGeo, matDarkIron, count), y: 0.25 }];
+    for (const tier of pineTiers) {
+      parts.push(
+        { mesh: movingInstances(tier.fol, far ? matPineFar : matPineDark, count), y: tier.y },
+        { mesh: movingInstances(tier.snow, far ? matPineSnowFar : matPineSnow, count), y: tier.sy }
+      );
     }
-
-    tree.scale.set(scale * (0.92 + Math.random() * 0.16), scale * (0.94 + Math.random() * 0.2), scale * (0.92 + Math.random() * 0.16));
-    tree.rotation.y = Math.random() * Math.PI * 2;
-    return tree;
+    const tree = new THREE.Object3D();
+    const positions = new Float64Array(count);
+    const speeds = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      const x = sceneryCenter - scenerySpan / 2 + (i / count) * scenerySpan + (Math.random() - 0.5) * (far ? 1.25 : 1.1);
+      const z = far ? -7.2 - Math.random() * 6.4 : -2.35 - Math.random() * 4.6;
+      const scale = far ? 1.24 + Math.random() * 0.85 : 0.78 + Math.random() * 0.72;
+      const ground = Math.min(1.85, Math.max(0, (-z - 1.8) * 0.19)) - 0.16;
+      positions[i] = x;
+      speeds[i] = far ? 0.38 : z < -4.5 ? 0.58 : 0.78;
+      tree.scale.set(scale * (0.92 + Math.random() * 0.16), scale * (0.94 + Math.random() * 0.2), scale * (0.92 + Math.random() * 0.16));
+      tree.rotation.y = Math.random() * Math.PI * 2;
+      for (const part of parts) {
+        tree.position.set(x, ground + part.y * tree.scale.y, z);
+        tree.updateMatrix();
+        part.mesh.setMatrixAt(i, tree.matrix);
+      }
+    }
+    return { parts, positions, speeds };
   }
 
   function buildVintageLampPost() {
@@ -534,31 +546,7 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     return post;
   }
 
-  // Layer 1: Distant Tall Alpine Ridge Forest (58 tall snow-capped pines seated cleanly ON TOP of the snow hill!)
-  const farPineCount = 58;
-  for (let i = 0; i < farPineCount; i++) {
-    const x = sceneryCenter - scenerySpan / 2 + (i / farPineCount) * scenerySpan + (Math.random() - 0.5) * 1.25;
-    const z = -7.2 - Math.random() * 6.4;
-    const scale = 1.24 + Math.random() * 0.85;
-    const pine = buildSnowPine(scale, { far: true });
-    const snowHillY = Math.min(1.85, Math.max(0, (-z - 1.8) * 0.19)) - 0.16;
-    pine.position.set(x, snowHillY, z);
-    trackGroup.add(pine);
-    sceneryProps.push({ obj: pine, parallax: 0.38 });
-  }
-
-  // Layer 2: Midground Snowy Pine Groves (54 rich multi-tier pines standing crisp on left, center & right slopes)
-  const midPineCount = 54;
-  for (let i = 0; i < midPineCount; i++) {
-    const x = sceneryCenter - scenerySpan / 2 + (i / midPineCount) * scenerySpan + (Math.random() - 0.5) * 1.1;
-    const z = -2.35 - Math.random() * 4.6;
-    const scale = 0.78 + Math.random() * 0.72;
-    const pine = buildSnowPine(scale, { far: false });
-    const snowHillY = Math.min(1.85, Math.max(0, (-z - 1.8) * 0.19)) - 0.16;
-    pine.position.set(x, snowHillY, z);
-    trackGroup.add(pine);
-    sceneryProps.push({ obj: pine, parallax: z < -4.5 ? 0.58 : 0.78 });
-  }
+  const forests = [createForest(58, true), createForest(54, false)];
 
   // Layer 3: Glowing Vintage Wayside Railway Lanterns along the snowy embankment
   const lampCount = 10;
@@ -572,12 +560,18 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
   // =========================================================
   // REAL 3D SPOKED TRAIN WHEEL PAIR
   // =========================================================
-  const animatedWheels = [];
+  const wheelSets = new Map();
 
   function buildWheelAxle(parent, x, radius, isDriving = false) {
+    // Axles with the same radius turn at the same speed. Build one template
+    // per size, then draw copies of its parts at all the axle positions.
+    const existing = wheelSets.get(radius);
+    if (existing) {
+      existing.positions.push(x);
+      return;
+    }
     const axleGroup = new THREE.Group();
-    axleGroup.position.set(x, radius, 0);
-    parent.add(axleGroup);
+    wheelSets.set(radius, { parent, positions: [x], axleGroup, angle: 0 });
 
     const shaft = new THREE.Mesh(
       new THREE.CylinderGeometry(0.055, 0.055, 1.24, 10),
@@ -587,32 +581,26 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     axleGroup.add(shaft);
 
     const spokeCount = isDriving ? 8 : 6;
+    const rimGeo = new THREE.TorusGeometry(radius - 0.045, 0.055, 10, 24);
+    const flangeGeo = new THREE.CylinderGeometry(radius - 0.08, radius - 0.08, 0.04, 20);
+    const hubGeo = new THREE.CylinderGeometry(radius * 0.25, radius * 0.25, 0.11, 14);
+    const spokeGeo = new THREE.BoxGeometry(radius * 1.82, 0.036, 0.04);
     [0.62, -0.62].forEach((zPos) => {
       const wheel = new THREE.Group();
       wheel.position.z = zPos;
 
-      const rim = new THREE.Mesh(
-        new THREE.TorusGeometry(radius - 0.045, 0.055, 10, 24),
-        matBrass
-      );
+      const rim = new THREE.Mesh(rimGeo, matBrass);
       wheel.add(rim);
 
-      const flange = new THREE.Mesh(
-        new THREE.CylinderGeometry(radius - 0.08, radius - 0.08, 0.04, 20),
-        matDarkIron
-      );
+      const flange = new THREE.Mesh(flangeGeo, matDarkIron);
       flange.rotation.x = Math.PI / 2;
       flange.position.z = zPos > 0 ? -0.03 : 0.03;
       wheel.add(flange);
 
-      const hub = new THREE.Mesh(
-        new THREE.CylinderGeometry(radius * 0.25, radius * 0.25, 0.11, 14),
-        matBrightGold
-      );
+      const hub = new THREE.Mesh(hubGeo, matBrightGold);
       hub.rotation.x = Math.PI / 2;
       wheel.add(hub);
 
-      const spokeGeo = new THREE.BoxGeometry(radius * 1.82, 0.036, 0.04);
       for (let i = 0; i < spokeCount / 2; i++) {
         const sp = new THREE.Mesh(spokeGeo, matBrass);
         sp.rotation.z = (Math.PI * i) / (spokeCount / 2);
@@ -621,9 +609,28 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
 
       axleGroup.add(wheel);
     });
+  }
 
-    animatedWheels.push({ group: axleGroup, radius });
-    return axleGroup;
+  const wheelRotation = new THREE.Matrix4();
+  const wheelMatrix = new THREE.Matrix4();
+  function turnWheels(distance) {
+    for (const [radius, set] of wheelSets) {
+      set.angle -= distance / radius;
+      wheelRotation.makeRotationZ(set.angle);
+      for (const { mesh, offsets } of set.batches) {
+        let index = 0;
+        for (const offset of offsets) {
+          wheelMatrix.multiplyMatrices(wheelRotation, offset);
+          const localX = wheelMatrix.elements[12];
+          wheelMatrix.elements[13] += radius;
+          for (const x of set.positions) {
+            wheelMatrix.elements[12] = x + localX;
+            mesh.setMatrixAt(index++, wheelMatrix);
+          }
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
   }
 
   // =========================================================
@@ -1237,6 +1244,22 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
   hubCoaches.sort((a, b) => a.hubIndex - b.hubIndex);
   wishWindows.sort((a, b) => a.worldX - b.worldX);
 
+  for (const set of wheelSets.values()) {
+    const parts = new Map();
+    set.axleGroup.updateMatrixWorld(true);
+    set.axleGroup.traverse(part => {
+      if (!part.isMesh) return;
+      if (!parts.has(part.geometry)) parts.set(part.geometry, { material: part.material, offsets: [] });
+      parts.get(part.geometry).offsets.push(part.matrixWorld);
+    });
+    set.batches = Array.from(parts, ([geometry, { material, offsets }]) => ({
+      mesh: movingInstances(geometry, material, offsets.length * set.positions.length, set.parent),
+      offsets,
+    }));
+    set.axleGroup = null;
+  }
+  turnWheels(0);
+
   trainRoot.position.set(0.35, 0, 0);
 
   // =========================================================
@@ -1502,10 +1525,7 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
       trainBody.position.y = Math.sin(now * 0.011) * 0.022;
       trainBody.rotation.z = Math.sin(now * 0.0055) * 0.0025;
 
-      for (let i = 0; i < animatedWheels.length; i++) {
-        const w = animatedWheels[i];
-        w.group.rotation.z -= distDelta / w.radius;
-      }
+      turnWheels(distDelta);
 
       rodAngle -= distDelta / 0.44;
       for (let i = 0; i < sideRods.length; i++) {
@@ -1514,15 +1534,30 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
         r.mesh.position.y = r.baseY + Math.sin(rodAngle) * 0.14;
       }
 
-      for (let i = 0; i < sleepers.length; i++) {
-        const s = sleepers[i];
-        s.position.x -= distDelta;
-        if (s.position.x < -sleeperSpan / 2) s.position.x += sleeperSpan;
-        else if (s.position.x > sleeperSpan / 2) s.position.x -= sleeperSpan;
+      // Matrix element 12 is the X translation; scale and rotation stay fixed.
+      const ties = sleepers.instanceMatrix.array;
+      for (let i = 12; i < ties.length; i += 16) {
+        let x = ties[i] - distDelta;
+        if (x < -sleeperSpan / 2) x += sleeperSpan;
+        else if (x > sleeperSpan / 2) x -= sleeperSpan;
+        ties[i] = x;
       }
+      sleepers.instanceMatrix.needsUpdate = true;
 
       const sceneryMinX = sceneryCenter - scenerySpan / 2;
       const sceneryMaxX = sceneryCenter + scenerySpan / 2;
+      for (const { parts, positions, speeds } of forests) {
+        for (let i = 0; i < positions.length; i++) {
+          positions[i] -= distDelta * speeds[i];
+          if (positions[i] < sceneryMinX) positions[i] += scenerySpan;
+          else if (positions[i] > sceneryMaxX) positions[i] -= scenerySpan;
+        }
+        for (const { mesh } of parts) {
+          const matrices = mesh.instanceMatrix.array;
+          for (let i = 0; i < positions.length; i++) matrices[i * 16 + 12] = positions[i];
+          mesh.instanceMatrix.needsUpdate = true;
+        }
+      }
       for (let i = 0; i < sceneryProps.length; i++) {
         const prop = sceneryProps[i];
         prop.obj.position.x -= distDelta * prop.parallax;
