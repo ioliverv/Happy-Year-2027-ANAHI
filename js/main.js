@@ -13,8 +13,10 @@ import { initFinaleScene } from "./finale-scene.js";
 import { initMagicParticles } from "./magic-particles.js";
 import { initTrain3D } from "./train-3d.js";
 import { resetCoachGuides } from "./coach-guide.js";
+import { initReadingHints } from "./reading-hints.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+  initReadingHints();
   initSky();
   initAudio();
 

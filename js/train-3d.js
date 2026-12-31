@@ -1372,14 +1372,28 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     }
 
     if (mode === "wishes") {
-      // Dramatic tight foreground close-up framing ALL 12 big 3D windows edge-to-edge across the 3 Pullman coaches!
-      if (aspect < 0.85) {
-        return { x: -7.2 + wishFocusPanX, y: 2.05, z: 12.6, lookX: -7.2 + wishFocusPanX, lookY: 1.78, fov: 38 };
+      const portrait = aspect < 0.85;
+      const x = (portrait ? -7.2 : -7.1) + wishFocusPanX;
+      const view = portrait
+        ? { x, y: 2.05, z: 12.6, lookX: x, lookY: 1.78, fov: 38 }
+        : aspect < 1.35
+          ? { x, y: 2.02, z: 20.4, lookX: x, lookY: 1.86, fov: 33 }
+          : { x, y: 1.98, z: 18, lookX: x, lookY: 1.82, fov: 32 };
+
+      // Keep the preset unless a window would be clipped. Phones pan in groups of four.
+      const grouped = w <= 680;
+      const start = grouped ? (wishFocusPanX < -2 ? 0 : wishFocusPanX > 2 ? 8 : 4) : 0;
+      const first = wishWindows[start];
+      const last = wishWindows[grouped ? start + 3 : wishWindows.length - 1];
+      const left = first.worldX + 0.35 - first.winW / 2;
+      const right = last.worldX + 0.35 + last.winW / 2;
+      const halfWidth = aspect * Math.tan(view.fov * Math.PI / 360) * 0.92;
+      const glassZ = 0.8;
+      if (Math.max(x - left, right - x) > (view.z - glassZ) * halfWidth) {
+        view.x = view.lookX = (left + right) / 2;
+        view.z = Math.max(view.z, glassZ + (right - left) / (2 * halfWidth));
       }
-      if (aspect < 1.35) {
-        return { x: -7.1 + wishFocusPanX, y: 2.02, z: 20.4, lookX: -7.1 + wishFocusPanX, lookY: 1.86, fov: 33 };
-      }
-      return { x: -7.1 + wishFocusPanX, y: 1.98, z: 18.0, lookX: -7.1 + wishFocusPanX, lookY: 1.82, fov: 32 };
+      return view;
     }
 
     if (mode === "hero") {
@@ -1555,7 +1569,9 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     pointer.y = (0.5 - e.clientY / window.innerHeight) * 2;
   }
 
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => {
+    if (isActive) resize();
+  });
   window.addEventListener("pointermove", onPointerMove, { passive: true });
 
   // =========================================================
@@ -1863,6 +1879,13 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     });
   }
 
+  // Reuse projection vectors. getWorldPosition updates the anchor's ancestors,
+  // so a second traversal of the entire train each frame is unnecessary.
+  const projectedCenter = new THREE.Vector3();
+  const projectedTop = new THREE.Vector3();
+  const projectedLeft = new THREE.Vector3();
+  const projectedRight = new THREE.Vector3();
+
   function getWishWindowScreenRects() {
     if (!isActive) return [];
     const rect = canvas.getBoundingClientRect();
@@ -1871,10 +1894,9 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     const ox = rect.left || 0;
     const oy = rect.top || 0;
     camera.updateMatrixWorld();
-    trainRoot.updateMatrixWorld(true);
-    const center = new THREE.Vector3();
-    const topLeft = new THREE.Vector3();
-    const bottomRight = new THREE.Vector3();
+    const center = projectedCenter;
+    const topLeft = projectedLeft;
+    const bottomRight = projectedRight;
 
     return wishWindows.map((win) => {
       win.glass.getWorldPosition(center);
@@ -1927,11 +1949,10 @@ export function initTrain3D(canvasId = "express-3d-canvas") {
     const ox = rect.left || 0;
     const oy = rect.top || 0;
     camera.updateMatrixWorld();
-    trainRoot.updateMatrixWorld(true);
-    const center = new THREE.Vector3();
-    const roofPt = new THREE.Vector3();
-    const leftPt = new THREE.Vector3();
-    const rightPt = new THREE.Vector3();
+    const center = projectedCenter;
+    const roofPt = projectedTop;
+    const leftPt = projectedLeft;
+    const rightPt = projectedRight;
 
     return hubCoaches.map((hc) => {
       hc.anchor.getWorldPosition(center);

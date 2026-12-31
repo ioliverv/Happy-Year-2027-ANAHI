@@ -179,7 +179,7 @@ function seedStars(count) {
       baseAlpha: Math.random() * 0.62 + 0.25,
       phase: Math.random() * Math.PI * 2,
       speed: Math.random() * 0.0022 + 0.0007,
-      color,
+      color: `rgb(${color})`,
     });
   }
 }
@@ -576,12 +576,14 @@ function renderFrame(time) {
       ? 1
       : 0.5 + 0.5 * Math.sin(time * s.speed + s.phase);
     const alpha = s.baseAlpha * twinkle;
-    ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = s.color;
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
+  ctx.globalAlpha = 1;
   // 2. Signature 4-point sparkle stars (cached glow sprite — zero per-frame radial gradients!)
   for (let i = 0; i < glintStars.length; i++) {
     const g = glintStars[i];
@@ -809,8 +811,10 @@ function renderFrame(time) {
       }
 
       if (p.trail) {
-        p.trail.push({ x: p.x, y: p.y });
-        if (p.trail.length > (p.maxTrail || 6)) p.trail.shift();
+        const point = p.trail.length >= (p.maxTrail || 6) ? p.trail.shift() : {};
+        point.x = p.x;
+        point.y = p.y;
+        p.trail.push(point);
       }
 
       const flicker =

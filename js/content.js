@@ -76,7 +76,7 @@ export const CONTENT = {
     hub: {
       badge: "2026  ✦  2027",
       greeting: "Un viaje por nuestra historia",
-      body: "Hola, bonita. ❤️\n\nPreparé este pequeño viaje pensando en ti y en todo lo que hemos vivido juntos. Nuestro tren tiene cinco vagones, y en cada uno guardé algo especial: recuerdos de nuestro año, deseos que se hicieron realidad, nuevas cosas para este año y algunos detalles que quiero compartir contigo.\n\nPuedes recorrerlos en el orden que quieras, sin prisas y disfrutando cada parada. Quiero que cada vagón te haga recordar algo bonito, te saque una sonrisa o te permita descubrir cuánto me emociona todo lo que todavía nos queda por vivir juntos.",
+      body: "Hola, bonita. ❤️\n\nPreparé este pequeño viaje pensando en ti y en todo lo que hemos vivido juntos. Nuestro tren tiene cinco vagones, y en cada uno guardé algo especial para ti.\n\nPuedes recorrerlos en el orden que quieras, sin prisas y disfrutando cada parada. Espero que este viaje te haga recordar momentos bonitos, te saque una sonrisa y te muestre cuánto me emociona todo lo que todavía nos queda por vivir juntos.",
       hintsTitle: "¿Qué encontrarás en este viaje?",
       bullets: [
         { title: "Recuerdos 2026", text: "Un recorrido por nuestro año, mes a mes, con algunos de los momentos que hicieron tan especial nuestra historia." },
@@ -85,13 +85,13 @@ export const CONTENT = {
         { title: "Una canción para ti", text: "Un pequeño detalle musical que preparé especialmente para ti y que te espera en el vagón del carbón." },
         { title: "Carta 2027", text: "Unas palabras que quiero dedicarte para comenzar este nuevo año contigo." },
       ],
-      highlightNote: "Y no te vayas sin completar el recorrido. Cuando hayas visitado los cinco vagones y terminado nuestro viaje, te estará esperando una última sorpresa que preparé con muchísimo cariño para comenzar juntos este 2027.",
+      highlightNote: "Y no te vayas sin completar el recorrido: al final de nuestro viaje te espera una última sorpresa que preparé con muchísimo cariño para comenzar juntos este 2027. ❤️",
       cta: "Comenzar nuestro viaje",
     },
     memories: {
       badge: "Vagón 01 · Recuerdos 2026",
       greeting: "Hola, bonita. ❤️",
-      body: "Este es el vagón de nuestros recuerdos. Aquí guardé un pequeño recuerdo de cada uno de los meses que compartimos durante este año. Claro que no están todos, pero no por eso significa que los olvide, porque recuerdo cada cita, cada salida y hasta esos pequeños momentos que quizá para ti pasaron desapercibidos, pero que para mí significaron muchísimo.\n\nPero no quiero abrumarte poniendo absolutamente todo, así que elegí solamente un recuerdo de cada mes. Aunque, si te soy sincero, podría llenar muchísimos vagones hablando de todas las cosas bonitas que he vivido contigo.",
+      body: "Este es el vagón de nuestros recuerdos. Aquí guardé un pequeño recuerdo de cada mes que compartimos durante este año.\n\nNo están todos, pero eso no significa que los olvide. Recuerdo cada cita, cada salida y hasta esos pequeños momentos que quizá para ti pasaron desapercibidos, pero que para mí significaron muchísimo.\n\nElegí solamente un recuerdo de cada mes para no abrumarte, aunque, si te soy sincero, podría llenar muchísimos vagones hablando de todas las cosas bonitas que he vivido contigo.",
       hintsTitle: "Guía del vagón",
       hints: [
         {
@@ -110,7 +110,7 @@ export const CONTENT = {
     fulfilled: {
       badge: "Vagón 02 · Deseos de 2026",
       greeting: "¿Recuerdas estas doce cartas? ❤️",
-      body: "Hace un año, cuando apenas comenzábamos a conocernos, escribí doce deseos un poco al azar imaginando planes que podrían gustarte y momentos que quería vivir contigo.\n\nEn este vagón guardé esas doce cartas para recordar juntos cuáles sí cumplimos, cuáles se vivieron a nuestra manera y cuáles siguen pendientes para seguir compartiendo aventuras.\n\nAquí también te dejé el detalle de hace un año donde nacieron estos mismos deseos, para que recuerdes cómo empecé el 2026 con la ilusión de estar a tu lado en cada momento.",
+      body: "Hace un año, cuando apenas comenzábamos a conocernos, escribí doce deseos imaginando planes que podrían gustarte y momentos que quería vivir contigo.\n\nEn este vagón guardé esas cartas para recordar juntos cuáles cumplimos, cuáles vivimos a nuestra manera y cuáles todavía nos esperan.\n\nTambién te dejé el detalle de hace un año donde nacieron estos deseos, para que recuerdes cómo empecé el 2026 con la ilusión de estar a tu lado en cada momento.",
       externalLink: {
         label: "Feliz 2026",
         url: "https://ioliverv.github.io/Feliz-2026-ANAHI/",
@@ -139,7 +139,7 @@ export const CONTENT = {
     promises: {
       badge: "Vagón 03 · Promesas para 2027",
       greeting: "Bienvenida a nuestros nuevos sueños ❤️",
-      body: "Si en el vagón anterior recordamos lo que imaginaba hace un año, aquí guardé algo mucho más especial: doce nuevos deseos que ahora sí escribí conociéndote, pensando en ti y en todo lo que quiero vivir a tu lado este 2027.\n\nCada ventana del tren guarda una promesa y un plan nuevo para los dos. Ve encendiéndolas poco a poco hasta iluminar todo nuestro recorrido.",
+      body: "Hace un año imaginaba momentos que podríamos vivir juntos. Hoy, conociéndote y pensando en todo lo que quiero compartir a tu lado, escribí doce nuevos deseos para nuestro 2027.\n\nCada ventana del tren guarda un plan para los dos. Ve encendiéndolas poco a poco hasta iluminar todo nuestro recorrido.",
       hintsTitle: "Guía del vagón",
       hints: [
         {
@@ -164,7 +164,7 @@ export const CONTENT = {
     song: {
       badge: "Vagón 04 · Una canción para ti",
       greeting: "Escucha esto conmigo ❤️",
-      body: "Aquí, en esta parte del tren donde el fuego arde y enciende todavía más cada sentimiento que tengo por ti, quise guardarte algo muy especial.\n\nA pesar de escribirte tantas cosas, muchas veces creo que es aún más bonito dedicarte una canción que refleje exactamente lo que me haces sentir. Esta es muy especial para mí, tan importante como cuando te dediqué Photograph el día que te pedí que fueras mi novia. Espero que te guste muchísimo.",
+      body: "Aquí, en esta parte del tren donde arde el fuego, quise guardarte algo muy especial.\n\nAunque te escriba tantas cosas, a veces una canción puede expresar lo que me haces sentir. Esta es muy especial para mí, tanto como cuando te dediqué Photograph el día que te pedí que fueras mi novia. Espero que te guste muchísimo.",
       hintsTitle: "Guía del vagón",
       hints: [
         {
@@ -189,7 +189,7 @@ export const CONTENT = {
     letter: {
       badge: "Vagón 05 · Tu carta 2027",
       greeting: "Hola, preciosa. ❤️",
-      body: "Llegaste al vagón principal de nuestro tren: la cabina desde donde arrancamos juntos hacia nuestro 2027.\n\nY ¿qué crees? Aquí guardé una tarjeta muy especial que preparé pensando únicamente en ti, con la primera carta de nuestro nuevo año. Puse en ella todo lo que quiero agradecerte de nuestro 2026 y lo mucho que me emociona todo lo que viene a tu lado. Tómate tu tiempo para leerla sin prisas.",
+      body: "Llegaste al vagón principal de nuestro tren: la cabina desde donde arrancamos juntos hacia nuestro 2027.\n\nAquí guardé una tarjeta muy especial que preparé pensando únicamente en ti. Dentro encontrarás la primera carta de nuestro nuevo año: todo lo que quiero agradecerte de nuestro 2026 y lo mucho que me emociona lo que viene a tu lado.\n\nTómate tu tiempo para leerla sin prisas. ❤️",
       hintsTitle: "Guía del vagón",
       hints: [
         {
@@ -403,7 +403,7 @@ export const CONTENT = {
       pillBg: "linear-gradient(135deg, #6e1a1a 0%, #330c0c 100%)",
       skyTint: "radial-gradient(ellipse 90% 65% at 50% 12%, rgba(201, 169, 110, 0.22) 0%, rgba(166, 38, 38, 0.12) 50%, transparent 72%)",
       links: [
-        { label: "1 Mes Juntos", url: "https://ioliverv.github.io/1MONTH-TOGETHER-A-O/" },
+        { label: "1 Mes Juntos", url: "https://ioliverv.github.io/TimeTogether-AO/" },
       ],
       tag: "Una promesa eterna",
       title: "Un anillo en tu mano",
@@ -685,7 +685,7 @@ export const CONTENT = {
   song: {
     kicker: "Vagón de carbón · Una canción",
     title: "Una canción para ti",
-    subtitle: "En el corazón cálido del tren, donde cada chispa guarda lo que siento por ti.",
+    subtitle: "En cada chispa guardé un poquito de lo que siento por ti, y en esta canción, todo aquello que a veces no sé cómo decirte.",
     trackTitle: "All of Me",
     trackArtist: "John Legend",
     source: "local",

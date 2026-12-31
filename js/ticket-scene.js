@@ -84,6 +84,7 @@ export function initTicketScene({ onDeparting, onBoarded, autoPlay = true } = {}
       sceneEl.classList.add("is-active");
     }
 
+    sceneEl.scrollTop = 0;
     gsap.set(assemblyEl, { clearProps: "transform" });
     const aRect = assemblyEl.getBoundingClientRect();
     const mRect = mainEl.getBoundingClientRect();
@@ -115,6 +116,7 @@ export function initTicketScene({ onDeparting, onBoarded, autoPlay = true } = {}
     sceneEl.style.visibility = "visible";
     sceneEl.hidden = false;
     sceneEl.classList.add("is-active");
+    sceneEl.scrollTop = 0;
     punchSlotEl?.classList.remove("is-punched");
 
     gsap.killTweensOf([headerEl, assemblyEl, mainEl, stubEl, hintEl, stampEl, punchRingEl, seamEl, tearFxEl, tearBeamEl, tearSparkEl]);
@@ -159,6 +161,7 @@ export function initTicketScene({ onDeparting, onBoarded, autoPlay = true } = {}
     sceneEl.style.visibility = "visible";
     sceneEl.hidden = false;
     sceneEl.classList.add("is-active");
+    sceneEl.scrollTop = 0;
     punchSlotEl?.classList.remove("is-punched");
 
     gsap.killTweensOf([headerEl, assemblyEl, mainEl, stubEl, hintEl, stampEl, punchRingEl, seamEl, tearFxEl, tearBeamEl, tearSparkEl]);

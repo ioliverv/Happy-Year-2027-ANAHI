@@ -32,8 +32,6 @@ export function initSongScene({ onReturnToHub, magicParticles } = {}) {
   const flActiveEl = document.getElementById("fl-active");
   const flSubEl = document.getElementById("fl-sub");
   const playBtn = document.getElementById("song-play-btn");
-  const playIcon = document.getElementById("song-play-icon");
-  const pauseIcon = document.getElementById("song-pause-icon");
   const scrubBar = document.getElementById("song-scrub-bar");
   const scrubFill = document.getElementById("song-scrub-fill");
   const timeCurEl = document.getElementById("song-time-cur");
@@ -575,8 +573,10 @@ export function initSongScene({ onReturnToHub, magicParticles } = {}) {
   function updateTimeUI() {
     const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
     if (scrubFill) scrubFill.style.width = `${pct.toFixed(2)}%`;
-    if (timeCurEl) timeCurEl.textContent = formatTime(currentTime);
-    if (timeDurEl) timeDurEl.textContent = formatTime(duration);
+    const elapsed = formatTime(currentTime);
+    const total = formatTime(duration);
+    if (timeCurEl && timeCurEl.textContent !== elapsed) timeCurEl.textContent = elapsed;
+    if (timeDurEl && timeDurEl.textContent !== total) timeDurEl.textContent = total;
   }
 
   function tick(now) {
@@ -597,9 +597,7 @@ export function initSongScene({ onReturnToHub, magicParticles } = {}) {
 
   function setPlayingUI(playing) {
     sceneEl.classList.toggle("is-playing", playing);
-    if (playIcon) playIcon.hidden = playing;
-    if (pauseIcon) pauseIcon.hidden = !playing;
-    playBtn.setAttribute("aria-label", playing ? "Pausar canción" : "Reproducir canción");
+    playBtn.disabled = playing;
   }
 
   function startPlayback() {
@@ -609,7 +607,10 @@ export function initSongScene({ onReturnToHub, magicParticles } = {}) {
     if (featureAudio) {
       pauseBackgroundForFeature();
       featureAudio.currentTime = currentTime;
-      featureAudio.play().catch(() => {});
+      featureAudio.play().catch((err) => {
+        console.warn("[song] No se pudo reproducir la canción:", err);
+        if (isPlaying) pausePlayback({ resumeBg: true });
+      });
     }
     const r = playBtn.getBoundingClientRect();
     burstGoldSparkles(r.left + r.width / 2, r.top + r.height / 2, 22, "#ffae48");
@@ -677,10 +678,7 @@ export function initSongScene({ onReturnToHub, magicParticles } = {}) {
     syncLyrics({ force: true, animate: false });
   }
 
-  playBtn.addEventListener("click", () => {
-    if (isPlaying) pausePlayback({ resumeBg: true });
-    else startPlayback();
-  });
+  playBtn.addEventListener("click", startPlayback);
 
   document.getElementById("song-fx-btn")?.addEventListener("click", () => {
     triggerHearthFlare();

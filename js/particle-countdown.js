@@ -311,17 +311,20 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
     offCtx.fillText(text, centerX, centerY);
     offCtx.restore();
 
-    const data = offCtx.getImageData(0, 0, width, height).data;
-    const gap = isMobile ? (isLong ? 4 : 5) : isLong ? 4 : 5;
+    // Read only the numeral band, keeping the original sampling grid aligned.
+    const gap = isLong ? 4 : 5;
+    const top = Math.max(0, Math.floor((centerY - fontSize) / gap) * gap);
+    const bottom = Math.min(height, Math.ceil(centerY + fontSize));
+    const data = offCtx.getImageData(0, top, width, bottom - top).data;
     const points = [];
     let minX = Infinity;
     let maxX = -Infinity;
     let minY = Infinity;
     let maxY = -Infinity;
 
-    for (let y = 0; y < height; y += gap) {
+    for (let y = top; y < bottom; y += gap) {
       for (let x = 0; x < width; x += gap) {
-        if (data[(y * width + x) * 4 + 3] > 130) {
+        if (data[((y - top) * width + x) * 4 + 3] > 130) {
           const px = x + (Math.random() - 0.5) * (gap * 0.55);
           const py = y + (Math.random() - 0.5) * (gap * 0.55);
           if (px < minX) minX = px;
@@ -355,12 +358,14 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
     }
 
     // Sort by polar angle around center so particles glide fluidly without messy crisscrossing
-    selected.sort((a, b) => {
-      const angA = Math.atan2(a.y - centerY, a.x - centerX);
-      const angB = Math.atan2(b.y - centerY, b.x - centerX);
-      if (Math.abs(angA - angB) > 0.08) return angA - angB;
-      return Math.hypot(a.x - centerX, a.y - centerY) - Math.hypot(b.x - centerX, b.y - centerY);
-    });
+    for (const point of selected) {
+      const dx = point.x - centerX;
+      const dy = point.y - centerY;
+      point.angle = Math.atan2(dy, dx);
+      point.radiusSq = dx * dx + dy * dy;
+    }
+    selected.sort((a, b) => Math.abs(a.angle - b.angle) > 0.08
+      ? a.angle - b.angle : a.radiusSq - b.radiusSq);
 
     return selected;
   }
@@ -448,11 +453,10 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
     }
 
     // Keep active particles near the front sorted by angle so each digit morphs smoothly in-place
+    for (const p of particles) p.sortAngle = Math.atan2(p.y - centerY, p.x - centerX);
     particles.sort((a, b) => {
       if (a.isSpare !== b.isSpare) return a.isSpare ? 1 : -1;
-      const angA = Math.atan2(a.y - centerY, a.x - centerX);
-      const angB = Math.atan2(b.y - centerY, b.x - centerX);
-      return angA - angB;
+      return a.sortAngle - b.sortAngle;
     });
 
     for (let i = 0; i < needed; i++) {
@@ -1160,7 +1164,9 @@ export function initParticleCountdown({ getTicketBounds, onTicketMaterialize, on
     sceneEl.hidden = true;
   }
 
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => {
+    if (isActive) resize();
+  });
   window.addEventListener("pointermove", handlePointerMove, { passive: true });
   window.addEventListener("pointerleave", handlePointerLeave);
   startBtn.addEventListener("click", startCountdownSequence);

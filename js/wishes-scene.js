@@ -190,72 +190,38 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     }
   }
 
-  // Compute the natural curved 3D poker-hand resting pose for card `i`
-  function getFanPose(i, { hoverIdx = -1 } = {}) {
-    const total = pastWishes.length;
-    const isMobilePortrait = window.innerWidth <= 680 && window.innerHeight > 500;
-    const isCompact = window.innerWidth <= 920;
-
-    // Exclusive Mobile Portrait 2-row twin-fan (6 cards top + 6 cards bottom) so ALL 12 cards fit 100% on-screen!
-    if (isMobilePortrait) {
-      const perRow = 6;
-      const row = i < perRow ? 0 : 1;
-      const col = i % perRow;
-      const rel = col - (perRow - 1) * 0.5; // -2.5 .. +2.5
-      const norm = rel / ((perRow - 1) * 0.5); // -1 .. +1
-      const maxSpreadX = Math.min(window.innerWidth * 0.255, 98);
-      let x = norm * maxSpreadX;
-      let y = (row === 0 ? -74 : 74) + norm * norm * 14;
-      let rot = norm * 10;
-      let scale = 1;
-      let z = (row === 0 ? 10 : 22) + Math.round((1 - Math.abs(norm)) * 6);
-
-      if (hoverIdx >= 0 && hoverIdx !== i && Math.floor(hoverIdx / perRow) === row) {
-        const diff = i - hoverIdx;
-        x += Math.sign(diff) * 14 * Math.max(0.3, 1 - Math.abs(diff) * 0.2);
-      }
-      if (hoverIdx === i) {
-        y -= 18;
-        rot *= 0.4;
-        scale = 1.1;
-        z = 42;
-      }
-      return { x, y, rot, scale, z };
+  // Fit complete rows in the space between the heading and the controls.
+  let fanLayout;
+  function measureFanSpread() {
+    const width = fanDeck.clientWidth;
+    const height = fanDeck.clientHeight;
+    const gap = Math.min(width, height) < 300 ? 6 : 10;
+    let best = 0;
+    for (const cols of [3, 4, 6, 12]) {
+      const rows = Math.ceil(fanCards.length / cols);
+      const size = Math.min(164, width / cols - gap, (height / rows - gap) / 1.48);
+      if (size <= best) continue;
+      best = size;
+      fanLayout = { cols, rows, dx: size + gap, dy: size * 1.48 + gap };
     }
+    if (!best) return fanLayout;
+    fanDeck.style.setProperty("--dealt-width", `${best}px`);
+    fanDeck.style.setProperty("--dealt-height", `${best * 1.48}px`);
+    return fanLayout;
+  }
 
-    const mid = (total - 1) * 0.5;
-    const rel = i - mid; // -5.5 .. +5.5
-    const norm = mid > 0 ? rel / mid : 0; // -1 .. +1
-
-    const maxSpreadX = isCompact
-      ? Math.min(window.innerWidth * 0.39, 320)
-      : Math.min(window.innerWidth * 0.36, 400);
-
-    const maxAngle = 28;
-    const archDrop = 66;
-
-    let x = norm * maxSpreadX;
-    let y = norm * norm * archDrop - 12;
-    let rot = norm * maxAngle;
-    let scale = 1;
-    let z = 10 + Math.round((1 - Math.abs(norm)) * 8);
-
-    // Part neighboring cards gently so the hovered card stands proud like a real hand!
-    if (hoverIdx >= 0 && hoverIdx !== i) {
-      const diff = i - hoverIdx;
-      const pushMag = 34;
-      const falloff = Math.max(0.28, 1 - Math.abs(diff) * 0.14);
-      x += Math.sign(diff) * pushMag * falloff;
-    }
-
-    if (hoverIdx === i) {
-      y -= 42;
-      rot *= 0.45;
-      scale = 1.14;
-      z = 36;
-    }
-
-    return { x, y, rot, scale, z };
+  function getFanPose(i, { cols, rows, dx, dy }, hoverIdx = -1) {
+    const column = i % cols - (cols - 1) / 2;
+    const row = Math.floor(i / cols) - (rows - 1) / 2;
+    const norm = column * 2 / (cols - 1);
+    const hover = i === hoverIdx;
+    return {
+      x: column * dx,
+      y: row * dy + (norm * norm - 0.5) * 2,
+      rot: hover ? 0 : norm * 1.2,
+      scale: hover ? 1.035 : 1,
+      z: hover ? 36 : 10 + i,
+    };
   }
 
   function applyStackedPose({ hovered = false, duration = 0.42 } = {}) {
@@ -283,6 +249,8 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     fanStage?.classList.remove("is-stacked");
 
     const deckRect = fanDeck.getBoundingClientRect();
+    const spread = measureFanSpread();
+    if (!spread) return;
     const deckCx = deckRect.left + deckRect.width * 0.5;
     const deckCy = deckRect.top + deckRect.height * 0.5;
     burstGoldSparkles(deckCx, deckCy, 26, "#ffe69e");
@@ -295,7 +263,7 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     }
 
     fanCards.forEach((card, i) => {
-      const pose = getFanPose(i, { hoverIdx: -1 });
+      const pose = getFanPose(i, spread);
       card.style.zIndex = String(pose.z);
       gsap.to(card, {
         x: pose.x,
@@ -305,7 +273,7 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
         opacity: 1,
         duration: 0.86,
         delay: i * 0.04,
-        ease: "back.out(1.24)",
+        ease: "power3.out",
         overwrite: "auto",
       });
     });
@@ -327,16 +295,18 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
       applyStackedPose({ hovered: false, duration });
       return;
     }
+    const spread = fanLayout || measureFanSpread();
+    if (!spread) return;
     fanCards.forEach((card, i) => {
       const isSelected = i === flippedIdx;
       card.classList.toggle("is-hovered", i === hoveredIdx && !isSelected);
-      const pose = getFanPose(i, { hoverIdx: flippedIdx >= 0 ? -1 : hoveredIdx });
+      const pose = getFanPose(i, spread, flippedIdx >= 0 ? -1 : hoveredIdx);
       card.style.zIndex = String(isSelected ? 38 : pose.z);
       gsap.to(card, {
         x: pose.x,
-        y: isSelected ? pose.y - 36 : pose.y,
+        y: pose.y,
         rotation: isSelected ? 0 : pose.rot,
-        scale: isSelected ? 1.08 : pose.scale,
+        scale: pose.scale,
         opacity: flippedIdx >= 0 ? (isSelected ? 0.25 : 0.45) : 1,
         duration: prefersReducedMotion ? 0 : duration,
         delay: prefersReducedMotion ? 0 : stagger * i,
@@ -379,7 +349,10 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     if (fsSealGlyph) fsSealGlyph.innerHTML = getWishIcon(w, st);
     if (fsNum) fsNum.textContent = `Carta ${String(w.id).padStart(2, "0")} de ${pastWishes.length} · 2026`;
     if (fsTitle) fsTitle.textContent = w.label;
-    if (fsNote) fsNote.textContent = `“${w.note || w.subtitle || ""}”`;
+    if (fsNote) {
+      fsNote.textContent = `“${w.note || w.subtitle || ""}”`;
+      fsNote.scrollTop = 0;
+    }
 
     if (fsPrevBtn) fsPrevBtn.disabled = idx <= 0;
     if (fsNextBtn) {
@@ -755,6 +728,7 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
         ? w.note
         : "Aquí irá tu deseo o promesa especial para vivir juntos en 2027…";
       modalNote.classList.toggle("is-placeholder", !hasNote);
+      modalNote.parentElement.scrollTop = 0;
     }
   }
 
@@ -879,7 +853,7 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     train3D?.setThemeColors({ smoke: "#dceafe", ember: "#ffe8a3", rim: "#ecc875" });
     train3D?.setWishesMode?.(true);
     newWishes.forEach((_, i) => train3D?.setWishWindowLit?.(i, litSet.has(i), { immediate: true }));
-    train3D?.setWishCoachPan?.(window.innerWidth < 680 ? -4.9 : 0);
+    train3D?.setWishCoachPan?.(window.innerWidth <= 680 ? -4.9 : 0);
     mobilePanBar?.querySelectorAll(".exp3d-pan-btn").forEach((b, i) => {
       b.classList.toggle("is-active", i === 0);
     });
@@ -1210,10 +1184,22 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     flipCard(next);
   });
 
-  toNewBtn?.addEventListener("click", switchToNewAct);
+  toNewBtn?.addEventListener("click", () => {
+    if (starsEndTimer) {
+      clearTimeout(starsEndTimer);
+      starsEndTimer = null;
+    }
+    showCoachGuide("fulfilledDone", { onClose: switchToNewAct });
+  });
   backPastBtn?.addEventListener("click", switchToPastAct);
   lightAllBtn?.addEventListener("click", lightAllLanterns);
-  continueBtn?.addEventListener("click", handleContinue);
+  continueBtn?.addEventListener("click", () => {
+    if (lanternsEndTimer) {
+      clearTimeout(lanternsEndTimer);
+      lanternsEndTimer = null;
+    }
+    showCoachGuide("promisesDone", { onClose: handleContinue });
+  });
   document.getElementById("past-fx-btn")?.addEventListener("click", () => {
     magicParticles?.celebrate?.("stars");
     if (starsEndTimer) clearTimeout(starsEndTimer);
@@ -1261,12 +1247,20 @@ export function initWishesScene({ onComplete, onReturnToHub, magicParticles, tra
     train3D?.focusWishWindow?.(next, { duration: 0.65 });
   });
 
+  new ResizeObserver(() => {
+    if (!isActive || activeAct !== "past" || isDeckStacked || !fanDeck.clientWidth) return;
+    measureFanSpread();
+    applyFanLayout({ duration: 0 });
+  }).observe(fanDeck);
+
   window.addEventListener("resize", () => {
     if (!isActive) return;
     if (activeAct === "past") {
-      applyFanLayout({ duration: 0.25 });
-    } else if (activeAct === "new" && window.innerWidth >= 680) {
-      train3D?.setWishCoachPan?.(0);
+      if (isDeckStacked) applyStackedPose({ duration: 0.25 });
+    } else if (activeAct === "new") {
+      const active = mobilePanBar?.querySelector(".exp3d-pan-btn.is-active");
+      train3D?.setWishCoachPan?.(window.innerWidth <= 680 ? Number(active?.dataset.pan ?? -4.9) : 0);
+      if (modalIndex >= 0) train3D?.focusWishWindow?.(modalIndex, { duration: 0 });
     }
   });
 
